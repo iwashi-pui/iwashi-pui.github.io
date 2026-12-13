@@ -2,11 +2,14 @@
 import '../styles/global.css';
 const { title = 'iwashi_pui Official Website', description = 'Connecting Ideas. Creating the Future.', lang = 'ja' } = Astro.props;
 const isJa = lang === 'ja';
-const nav = isJa ? [{href:'',label:'ホーム'},{href:'/about',label:'プロフィール'},{href:'/activities',label:'活動'},{href:'/projects',label:'プロジェクト'},{href:'/announcements',label:'お知らせ'}] : [{href:'',label:'HOME'},{href:'/about',label:'ABOUT'},{href:'/activities',label:'ACTIVITIES'},{href:'/projects',label:'PROJECTS'},{href:'/announcements',label:'NEWS'}];
+const nav = isJa
+  ? [{href:'',label:'ホーム'},{href:'/about',label:'プロフィール'},{href:'/activities',label:'活動'},{href:'/projects',label:'プロジェクト'},{href:'/announcements',label:'お知らせ'},{href:'/gallery',label:'ギャラリー'},{href:'/links',label:'リンク'}]
+  : [{href:'',label:'HOME'},{href:'/about',label:'ABOUT'},{href:'/activities',label:'ACTIVITIES'},{href:'/projects',label:'PROJECTS'},{href:'/announcements',label:'NEWS'},{href:'/gallery',label:'GALLERY'},{href:'/links',label:'LINKS'}];
 const path = Astro.url.pathname;
 const otherLang = isJa ? 'en' : 'ja';
 const pagePart = path.replace(/^\/(ja|en)/,'');
-const switchPath = '/' + otherLang + pagePart;
+const switchPath = '/' + otherLang + (pagePart || '/');
+const canonical = `https://iwashi-pui.github.io${path}`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -15,18 +18,42 @@ const switchPath = '/' + otherLang + pagePart;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#071526" />
     <meta name="description" content={description} />
-    <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="iwashi_pui Official Website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">{isJa ? '本文へスキップ' : 'Skip to content'}</a>
     <header class="site-header"><div class="wrap nav">
-      <a class="brand" href={'/' + lang + '/'}><span class="brand-mark">◈</span> iwashi_pui</a>
+      <a class="brand" href={'/' + lang + '/'} aria-label="iwashi_pui home"><span class="brand-mark">◈</span> iwashi_pui<span class="brand-dot">.</span></a>
       <nav class="nav-links" aria-label={isJa ? 'メインナビゲーション' : 'Main navigation'}>
-        {nav.map(item => <a href={'/' + lang + item.href + (item.href === '' ? '/' : '/')}>{item.label}</a>)}
-        <a class="lang" href={switchPath}>{isJa ? 'EN' : '日本語'}</a>
+        {nav.map(item => <a href={'/' + lang + item.href + (item.href === '' ? '/' : '/')} aria-current={path === '/' + lang + item.href + '/' ? 'page' : undefined}>{item.label}</a>)}
+        <a class="lang" href={switchPath} lang={otherLang}>{isJa ? 'EN ↗' : '日本語 ↗'}</a>
       </nav>
     </div></header>
-    <main><slot /></main>
-    <footer class="site-footer"><div class="wrap footer-row"><span>© {new Date().getFullYear()} iwashi_pui</span><span>Connecting Ideas. Creating the Future.</span></div></footer>
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer"><div class="wrap footer-row"><div><a class="footer-brand" href={'/' + lang + '/'}>◈ iwashi_pui</a><p>{isJa ? 'アイデアをつなぎ、未来をつくる。' : 'Connecting Ideas. Creating the Future.'}</p></div><div class="footer-meta"><span>© {new Date().getFullYear()} iwashi_pui</span><span>{isJa ? '個人公式ウェブサイト' : 'Independent personal website'}</span></div></div></footer>
+    <script>
+      const revealItems = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }
+    </script>
   </body>
 </html>
