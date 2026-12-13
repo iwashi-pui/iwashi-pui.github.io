@@ -32,8 +32,16 @@ const canonical = `https://iwashi-pui.github.io${path}`;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://iwashi-pui.github.io/images/Pui_cat.png" />
+    <meta property="og:image:alt" content={isJa ? 'iwashi_puiのプロフィールイラスト' : 'Profile illustration of iwashi_pui'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://iwashi-pui.github.io/images/Pui_cat.png" />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ja" href={`https://iwashi-pui.github.io/ja${pagePart || '/'}`} />
+    <link rel="alternate" hreflang="en" href={`https://iwashi-pui.github.io/en${pagePart || '/'}`} />
+    <link rel="alternate" hreflang="x-default" href={`https://iwashi-pui.github.io/ja${pagePart || '/'}`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
