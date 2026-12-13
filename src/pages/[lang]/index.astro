@@ -36,13 +36,15 @@ const cards=ja
     </div>
   </section>
 
+  <section class="feature-section philosophy-section"><div class="wrap feature-layout"><div class="feature-copy reveal-on-scroll"><div class="eyebrow">THE PHILOSOPHY / 02</div><h2>{ja?'流されず、鰯の群れの先頭で。':'Stay true. Lead the school of sardines.'}</h2><p>{ja?'周囲に流されるのではなく、自分で考え、自分で選び、先頭に立って道をつくる。コミュニティ運営からソフトウェア・ハードウェアまで、幅広い活動や成果を発信していきます。':'Think independently, choose with intention, and take the lead in creating what comes next. From community management to software and hardware, this is where I share what I do.'}</p><a class="text-link" href={'/' + lang + '/about/'}>{ja?'プロフィールを読む':'Read the profile'} <span aria-hidden="true">→</span></a></div><div class="feature-visual reveal-on-scroll" aria-hidden="true"><div class="visual-orbit orbit-c"></div><div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div><div class="visual-core">i<span>.</span></div><div class="visual-caption">IDEAS / SYSTEMS / CREATION</div><div class="visual-cross cross-a"></div><div class="visual-cross cross-b"></div></div></div></section>
+
   <section class="intro-strip"><div class="wrap intro-inner"><span>{ja?'個人の活動を、ひとつの場所に。':'ONE PLACE FOR MY IDEAS & ACTIVITIES'}</span><span class="intro-line"></span><span>01 — 06</span></div></section>
 
   <section class="section wrap explore-section"><div class="section-head reveal-on-scroll"><div><div class="eyebrow">EXPLORE / 01</div><h2>{ja?'このサイトについて':'Explore the Site'}</h2></div><p class="section-intro">{ja?'活動、制作物、関心分野。さまざまな情報をここに集約しています。':'A growing collection of activities, projects and things that matter to me.'}</p></div>
     <div class="grid">{cards.map((c,i)=><a class="card reveal-on-scroll" style={`--card-index:${i}`} href={'/' + lang + '/' + c[3] + '/'}><div class="card-top"><span class="card-tag">{c[0]}</span><span class="card-arrow" aria-hidden="true">↗</span></div><h3>{c[1]}</h3><p>{c[2]}</p><span class="card-bottom-line" aria-hidden="true"></span></a>)}</div>
   </section>
 
-  <section class="feature-section philosophy-section"><div class="wrap feature-layout"><div class="feature-copy reveal-on-scroll"><div class="eyebrow">THE PHILOSOPHY / 02</div><h2>{ja?'流されず、鰯の群れの先頭で。':'Stay true. Lead the school of sardines.'}</h2><p>{ja?'周囲に流されるのではなく、自分で考え、自分で選び、先頭に立って道をつくる。コミュニティ運営からソフトウェア・ハードウェアまで、幅広い活動や成果を発信していきます。':'Think independently, choose with intention, and take the lead in creating what comes next. From community management to software and hardware, this is where I share what I do.'}</p><a class="text-link" href={'/' + lang + '/about/'}>{ja?'プロフィールを読む':'Read the profile'} <span aria-hidden="true">→</span></a></div><div class="feature-visual reveal-on-scroll" aria-hidden="true"><div class="visual-orbit orbit-c"></div><div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div><div class="visual-core">i<span>.</span></div><div class="visual-caption">IDEAS / SYSTEMS / CREATION</div><div class="visual-cross cross-a"></div><div class="visual-cross cross-b"></div></div></div></section>
+
 
   <section class="closing-section wrap reveal-on-scroll"><div class="closing-number">03 — KEEP MOVING</div><p>{ja?'考える。つくる。つなげる。':'THINK. BUILD. CONNECT.'}</p><a href={'/' + lang + '/projects/'}>{ja?'プロジェクトを見る':'DISCOVER PROJECTS'} <span aria-hidden="true">↗</span></a><div class="closing-orb" aria-hidden="true"></div></section>
 
