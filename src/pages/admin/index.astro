@@ -1,0 +1,348 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout lang="ja" title="管理画面 | iwashi_pui" description="iwashi_pui Official Website administration preview.">
+  <section class="admin-shell">
+    <header class="admin-heading">
+      <div>
+        <p class="admin-eyebrow">IWASHI_PUI / CONTROL CENTER</p>
+        <h1>管理画面 <span>β</span></h1>
+        <p class="admin-lead">ウェブサイトのお知らせを管理するための画面です。</p>
+      </div>
+      <a class="admin-back" href="/ja/">← 公開サイトへ戻る</a>
+    </header>
+
+    <aside class="prototype-notice" role="status">
+      <strong>試作版・ローカル保存モード</strong>
+      <p>現在はこのブラウザ内にのみ保存されます。ログイン認証・サーバー保存・公開サイトへの反映はまだ接続されていません。ここで作成した内容は、JSONで書き出して保管できます。</p>
+    </aside>
+
+    <section class="admin-stats" aria-label="お知らせの件数">
+      <article><span>ALL ITEMS</span><strong id="stat-all">0</strong><small>登録件数</small></article>
+      <article><span>PUBLISHED</span><strong id="stat-published">0</strong><small>公開予定・公開済み</small></article>
+      <article><span>DRAFTS</span><strong id="stat-draft">0</strong><small>下書き</small></article>
+    </section>
+
+    <div class="admin-grid">
+      <section class="admin-card editor-card">
+        <div class="card-heading">
+          <div><p class="admin-eyebrow">CONTENT EDITOR</p><h2 id="editor-heading">お知らせを作成</h2></div>
+          <span class="editor-mark">01</span>
+        </div>
+        <form id="announcement-form">
+          <input type="hidden" id="item-id" />
+          <div class="field">
+            <label for="title-ja">タイトル（日本語）</label>
+            <input id="title-ja" maxlength="120" required placeholder="例：ホームページを公開しました" />
+          </div>
+          <div class="field">
+            <label for="title-en">Title (English)</label>
+            <input id="title-en" maxlength="120" placeholder="e.g. Website is now online" />
+          </div>
+          <div class="field">
+            <label for="body-ja">本文（日本語）</label>
+            <textarea id="body-ja" rows="5" maxlength="10000" required placeholder="お知らせの内容を入力してください。"></textarea>
+          </div>
+          <div class="field">
+            <label for="body-en">Body (English)</label>
+            <textarea id="body-en" rows="5" maxlength="10000" placeholder="Write the announcement here."></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="status">ステータス</label>
+              <select id="status">
+                <option value="draft">下書き</option>
+                <option value="published">公開済み（ローカル表示上）</option>
+                <option value="scheduled">公開予約（ローカル表示上）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="publish-date">公開日時</label>
+              <input id="publish-date" type="datetime-local" />
+            </div>
+          </div>
+          <label class="pin-option"><input id="pinned" type="checkbox" /> <span>重要なお知らせとしてピン留め</span></label>
+          <div class="editor-actions">
+            <button class="primary-button" type="submit" id="save-button">保存する</button>
+            <button class="secondary-button" type="button" id="reset-button">入力をクリア</button>
+          </div>
+          <p class="form-message" id="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="admin-card list-card">
+        <div class="card-heading">
+          <div><p class="admin-eyebrow">ANNOUNCEMENT LIBRARY</p><h2>お知らせ一覧</h2></div>
+          <span class="editor-mark">02</span>
+        </div>
+        <div class="list-tools">
+          <input id="search" type="search" placeholder="タイトル・本文を検索" aria-label="お知らせを検索" />
+          <select id="filter" aria-label="ステータスで絞り込み">
+            <option value="all">すべて</option>
+            <option value="published">公開済み</option>
+            <option value="scheduled">公開予約</option>
+            <option value="draft">下書き</option>
+          </select>
+        </div>
+        <div id="announcement-list" class="announcement-list" aria-live="polite">
+          <div class="empty-state"><span>◈</span><strong>まだお知らせがありません</strong><p>左のフォームから最初のお知らせを作成できます。</p></div>
+        </div>
+        <div class="data-actions">
+          <button type="button" class="secondary-button" id="export-button">JSONを書き出す</button>
+          <label class="import-button">JSONを読み込む<input type="file" id="import-file" accept="application/json,.json" /></label>
+        </div>
+        <p class="storage-note">保存先：このブラウザの localStorage</p>
+      </section>
+    </div>
+
+    <section class="admin-card preview-card">
+      <div class="card-heading">
+        <div><p class="admin-eyebrow">PUBLISH CHECK</p><h2>公開前チェック</h2></div>
+        <span class="editor-mark">03</span>
+      </div>
+      <p>この試作版では公開サイトへは反映されません。実運用時には、認証済みAPIとデータベースを接続し、ここで管理した内容を日本語・英語の公開ページへ配信します。</p>
+    </section>
+  </section>
+
+  <dialog id="preview-dialog" class="preview-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="閉じる">×</button></form>
+    <p class="admin-eyebrow">ANNOUNCEMENT PREVIEW</p>
+    <h2 id="preview-title"></h2>
+    <p id="preview-meta" class="preview-meta"></p>
+    <div id="preview-body" class="preview-body"></div>
+  </dialog>
+</BaseLayout>
+
+<style>
+  .admin-shell{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:76px 0 110px;color:var(--text)}
+  .admin-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+  .admin-eyebrow{margin:0 0 9px;color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.19em}
+  .admin-heading h1{margin:0;font-size:clamp(2.5rem,6vw,4.6rem);letter-spacing:-.055em}
+  .admin-heading h1 span{display:inline-block;vertical-align:middle;padding:5px 9px;border:1px solid var(--line);border-radius:7px;color:var(--accent);font-size:.7rem;letter-spacing:.12em}
+  .admin-lead{color:var(--muted);margin:12px 0 0}
+  .admin-back{color:var(--accent);text-decoration:none;font-size:.88rem;font-weight:700;padding:11px 15px;border:1px solid var(--line);border-radius:10px}
+  .prototype-notice{padding:19px 22px;border:1px solid rgba(230,166,75,.4);border-left:4px solid #d99b42;border-radius:13px;background:rgba(217,155,66,.08);margin-bottom:22px}
+  .prototype-notice strong{display:block;color:#e5ad5d;margin-bottom:6px}
+  .prototype-notice p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.8}
+  .admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+  .admin-stats article,.admin-card{border:1px solid var(--line);border-radius:17px;background:var(--panel,rgba(255,255,255,.035));box-shadow:0 12px 40px rgba(0,0,0,.08)}
+  .admin-stats article{padding:17px 20px;display:grid;gap:5px}
+  .admin-stats span{font-size:.65rem;letter-spacing:.16em;color:var(--muted);font-weight:800}
+  .admin-stats strong{font-size:2rem;line-height:1.2;font-variant-numeric:tabular-nums}
+  .admin-stats small{color:var(--muted)}
+  .admin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .admin-card{padding:25px;min-width:0}
+  .card-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}
+  .card-heading h2{font-size:1.35rem;margin:0}
+  .editor-mark{color:var(--muted);font-size:.8rem;letter-spacing:.12em}
+  .field{display:grid;gap:8px;margin-bottom:17px;min-width:0}
+  .field label{font-size:.82rem;font-weight:700;color:var(--muted)}
+  .field input,.field textarea,.field select,.list-tools input,.list-tools select{box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:9px;background:var(--surface,rgba(0,0,0,.12));color:var(--text);padding:12px 13px;font:inherit;font-size:.9rem;outline:none}
+  .field textarea{resize:vertical;line-height:1.7}
+  .field input:focus,.field textarea:focus,.field select:focus,.list-tools input:focus,.list-tools select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+  .field input::placeholder,.field textarea::placeholder,.list-tools input::placeholder{color:var(--muted);opacity:.7}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pin-option{display:flex;align-items:center;gap:10px;margin:3px 0 21px;font-size:.88rem;color:var(--muted);cursor:pointer}
+  .pin-option input{width:17px;height:17px;accent-color:var(--accent)}
+  .editor-actions,.data-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .primary-button,.secondary-button,.import-button{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:10px 16px;border-radius:9px;font:inherit;font-size:.84rem;font-weight:750;cursor:pointer}
+  .primary-button{border:1px solid var(--accent);background:var(--accent);color:#061421}
+  .secondary-button,.import-button{border:1px solid var(--line);background:transparent;color:var(--text)}
+  .form-message{min-height:1.4em;margin:12px 0 0;color:var(--accent);font-size:.82rem}
+  .list-tools{display:grid;grid-template-columns:1fr 145px;gap:9px;margin-bottom:14px}
+  .announcement-list{display:grid;gap:10px;max-height:680px;overflow:auto;padding-right:3px}
+  .announcement-row{padding:15px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.018)}
+  .row-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+  .status-pill{font-size:.68rem;font-weight:800;padding:4px 8px;border-radius:30px;background:rgba(128,145,165,.14);color:var(--muted)}
+  .status-pill.published{background:rgba(53,180,135,.13);color:#48c99a}
+  .status-pill.scheduled{background:rgba(92,160,230,.14);color:#79b8f2}
+  .pin-label{font-size:.72rem;color:#e5ad5d}
+  .announcement-row h3{font-size:1rem;margin:0 0 6px;overflow-wrap:anywhere}
+  .announcement-row p{font-size:.8rem;line-height:1.65;color:var(--muted);margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .row-meta{font-size:.72rem;color:var(--muted);margin-bottom:12px}
+  .row-actions{display:flex;gap:7px;flex-wrap:wrap}
+  .row-actions button{border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--text);padding:6px 9px;font-size:.74rem;cursor:pointer}
+  .row-actions button[data-action="delete"]{color:#e58b8b}
+  .empty-state{padding:40px 15px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+  .empty-state span{display:block;color:var(--accent);font-size:1.5rem;margin-bottom:10px}
+  .empty-state strong{color:var(--text)}
+  .empty-state p{font-size:.82rem;margin-bottom:0}
+  .data-actions{margin-top:15px}
+  .data-actions button,.data-actions label{font-size:.76rem;min-height:38px}
+  .import-button input{display:none}
+  .storage-note{font-size:.72rem;color:var(--muted);margin:12px 0 0}
+  .preview-card{margin-top:20px}
+  .preview-card>p{color:var(--muted);line-height:1.8;margin:0}
+  .preview-dialog{width:min(620px,calc(100% - 34px));max-height:80vh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface,#0b1c2c);color:var(--text);padding:28px;box-shadow:0 30px 100px rgba(0,0,0,.4)}
+  .preview-dialog::backdrop{background:rgba(0,8,18,.72);backdrop-filter:blur(5px)}
+  .dialog-close{float:right;border:0;background:transparent;color:var(--muted);font-size:1.8rem;cursor:pointer}
+  .preview-dialog h2{font-size:1.5rem;margin:12px 0}
+  .preview-meta{font-size:.8rem;color:var(--muted)}
+  .preview-body{white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere}
+  @media(max-width:850px){.admin-grid{grid-template-columns:1fr}.admin-shell{padding-top:52px}}
+  @media(max-width:560px){.admin-shell{width:min(100% - 28px,1180px);padding-bottom:70px}.admin-heading{align-items:flex-start;flex-direction:column}.admin-back{align-self:flex-start}.admin-stats{gap:8px}.admin-stats article{padding:13px 11px}.admin-stats strong{font-size:1.6rem}.admin-stats small{font-size:.7rem}.admin-card{padding:18px}.field-row{grid-template-columns:1fr;gap:0}.list-tools{grid-template-columns:1fr}.editor-actions>*{flex:1}.prototype-notice{padding:15px}}
+  @media(prefers-reduced-motion:reduce){.admin-shell *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
+<script>
+  type Status = 'draft' | 'published' | 'scheduled';
+  type Announcement = {
+    id: string; titleJa: string; titleEn: string; bodyJa: string; bodyEn: string;
+    status: Status; publishDate: string; pinned: boolean; updatedAt: string;
+  };
+  const STORAGE_KEY = 'iwashi-admin-announcements-v1';
+  const form = document.querySelector<HTMLFormElement>('#announcement-form')!;
+  const list = document.querySelector<HTMLElement>('#announcement-list')!;
+  const message = document.querySelector<HTMLElement>('#form-message')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#preview-dialog')!;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  let items: Announcement[] = [];
+
+  const readStorage = (): Announcement[] => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed: unknown = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter((item): item is Announcement =>
+        item && typeof item.id === 'string' && typeof item.titleJa === 'string' &&
+        typeof item.bodyJa === 'string' && ['draft','published','scheduled'].includes(item.status)
+      );
+    } catch { return []; }
+  };
+  const saveStorage = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      message.textContent = 'ブラウザ内に保存しました。公開サイトには反映されていません。';
+      render();
+    } catch {
+      message.textContent = '保存できませんでした。ブラウザのストレージ容量・設定を確認してください。';
+    }
+  };
+  const field = <T extends HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(id: string) => $(id) as T;
+  const resetForm = () => {
+    form.reset();
+    $('item-id', HTMLInputElement).value = '';
+    $('editor-heading', HTMLElement).textContent = 'お知らせを作成';
+    $('save-button', HTMLButtonElement).textContent = '保存する';
+    message.textContent = '';
+  };
+  const escapeHtml = (value: string) => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
+  const statusLabel = (status: Status) => status === 'published' ? '公開済み（ローカル）' : status === 'scheduled' ? '公開予約（ローカル）' : '下書き';
+
+  const render = () => {
+    $('stat-all', HTMLElement).textContent = String(items.length);
+    $('stat-published', HTMLElement).textContent = String(items.filter(item => item.status !== 'draft').length);
+    $('stat-draft', HTMLElement).textContent = String(items.filter(item => item.status === 'draft').length);
+    const query = field<HTMLInputElement>('search').value.trim().toLowerCase();
+    const filter = field<HTMLSelectElement>('filter').value;
+    const filtered = [...items].filter(item => (filter === 'all' || item.status === filter) &&
+      [item.titleJa,item.titleEn,item.bodyJa,item.bodyEn].join(' ').toLowerCase().includes(query))
+      .sort((a,b) => Number(b.pinned)-Number(a.pinned) || b.updatedAt.localeCompare(a.updatedAt));
+    if (!filtered.length) {
+      list.innerHTML = '<div class="empty-state"><span>◈</span><strong>該当するお知らせがありません</strong><p>検索条件を変更するか、新しいお知らせを作成してください。</p></div>';
+      return;
+    }
+    list.innerHTML = filtered.map(item => `
+      <article class="announcement-row" data-id="${escapeHtml(item.id)}">
+        <div class="row-top"><span class="status-pill ${item.status}">${statusLabel(item.status)}</span>${item.pinned ? '<span class="pin-label">◆ PINNED</span>' : ''}</div>
+        <h3>${escapeHtml(item.titleJa)}</h3>
+        <p>${escapeHtml(item.bodyJa.slice(0,150))}${item.bodyJa.length>150?'…':''}</p>
+        <div class="row-meta">更新：${new Date(item.updatedAt).toLocaleString('ja-JP')}</div>
+        <div class="row-actions">
+          <button type="button" data-action="preview">プレビュー</button>
+          <button type="button" data-action="edit">編集</button>
+          <button type="button" data-action="delete">削除</button>
+        </div>
+      </article>`).join('');
+  };
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const id = field<HTMLInputElement>('item-id').value;
+    const existing = items.find(item => item.id === id);
+    const item: Announcement = {
+      id: id || (crypto.randomUUID?.() ?? String(Date.now())),
+      titleJa: field<HTMLInputElement>('title-ja').value.trim(),
+      titleEn: field<HTMLInputElement>('title-en').value.trim(),
+      bodyJa: field<HTMLTextAreaElement>('body-ja').value.trim(),
+      bodyEn: field<HTMLTextAreaElement>('body-en').value.trim(),
+      status: field<HTMLSelectElement>('status').value as Status,
+      publishDate: field<HTMLInputElement>('publish-date').value,
+      pinned: field<HTMLInputElement>('pinned').checked,
+      updatedAt: new Date().toISOString()
+    };
+    if (!item.titleJa || !item.bodyJa) { message.textContent = '日本語のタイトルと本文を入力してください。'; return; }
+    if (existing) items = items.map(entry => entry.id === id ? item : entry);
+    else items.unshift(item);
+    saveStorage();
+    resetForm();
+  });
+
+  $('reset-button', HTMLButtonElement).addEventListener('click', resetForm);
+  $('search', HTMLInputElement).addEventListener('input', render);
+  $('filter', HTMLSelectElement).addEventListener('change', render);
+
+  list.addEventListener('click', event => {
+    const target = event.target as HTMLElement;
+    const button = target.closest<HTMLButtonElement>('button[data-action]');
+    const row = target.closest<HTMLElement>('.announcement-row');
+    if (!button || !row) return;
+    const item = items.find(entry => entry.id === row.dataset.id);
+    if (!item) return;
+    if (button.dataset.action === 'delete') {
+      if (!confirm('このお知らせを削除しますか？')) return;
+      items = items.filter(entry => entry.id !== item.id);
+      saveStorage();
+    } else if (button.dataset.action === 'edit') {
+      field<HTMLInputElement>('item-id').value = item.id;
+      field<HTMLInputElement>('title-ja').value = item.titleJa;
+      field<HTMLInputElement>('title-en').value = item.titleEn;
+      field<HTMLTextAreaElement>('body-ja').value = item.bodyJa;
+      field<HTMLTextAreaElement>('body-en').value = item.bodyEn;
+      field<HTMLSelectElement>('status').value = item.status;
+      field<HTMLInputElement>('publish-date').value = item.publishDate;
+      field<HTMLInputElement>('pinned').checked = item.pinned;
+      $('editor-heading', HTMLElement).textContent = 'お知らせを編集';
+      $('save-button', HTMLButtonElement).textContent = '変更を保存';
+      message.textContent = '編集中です。保存するとブラウザ内のデータが更新されます。';
+      field<HTMLInputElement>('title-ja').focus();
+    } else if (button.dataset.action === 'preview') {
+      $('preview-title', HTMLElement).textContent = item.titleJa;
+      $('preview-meta', HTMLElement).textContent = statusLabel(item.status) + (item.publishDate ? ' ・ ' + item.publishDate.replace('T',' ') : '');
+      $('preview-body', HTMLElement).textContent = item.bodyJa;
+      dialog.showModal();
+    }
+  });
+
+  $('export-button', HTMLButtonElement).addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),announcements:items},null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url; anchor.download = 'iwashi-announcements-backup.json'; anchor.click();
+    URL.revokeObjectURL(url);
+  });
+
+  $('import-file', HTMLInputElement).addEventListener('change', async event => {
+    const input = event.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const incoming = Array.isArray(parsed) ? parsed : parsed.announcements;
+      if (!Array.isArray(incoming) || !incoming.every(item => item && typeof item.id === 'string' && typeof item.titleJa === 'string' && typeof item.bodyJa === 'string' && ['draft','published','scheduled'].includes(item.status))) {
+        throw new Error('形式が一致しません');
+      }
+      if (!confirm(`${incoming.length}件のお知らせを読み込みます。現在のデータは置き換えられます。続行しますか？`)) return;
+      items = incoming;
+      saveStorage();
+      resetForm();
+      message.textContent = 'JSONを読み込みました。公開サイトには反映されていません。';
+    } catch {
+      message.textContent = 'JSONを読み込めませんでした。正しいバックアップファイルを選択してください。';
+    } finally { input.value = ''; }
+  });
+
+  items = readStorage();
+  render();
+</script>
