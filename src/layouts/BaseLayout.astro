@@ -51,7 +51,7 @@ const canonical = `https://iwashi-pui.github.io${path}`;
     <script>
       const themeButton = document.querySelector('.theme-toggle');
       const themeMeta = document.querySelector('#theme-color-meta');
-      const setTheme = (theme) => {
+      const setTheme = (theme: 'dark' | 'light') => {
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
         localStorage.setItem('iwashi-theme', theme);
