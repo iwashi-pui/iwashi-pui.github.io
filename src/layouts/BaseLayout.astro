@@ -39,7 +39,7 @@ const canonical = `https://iwashi-pui.github.io${path}`;
   <body>
     <a class="skip-link" href="#main-content">{isJa ? '本文へスキップ' : 'Skip to content'}</a>
     <header class="site-header"><div class="wrap nav">
-      <a class="brand" href={'/' + lang + '/'} aria-label="iwashi_pui home"><span class="brand-mark">◈</span> iwashi_pui<span class="brand-dot">.</span></a>
+      <a class="brand" href={'/' + lang + '/'} aria-label="iwashi_pui home"><img class="brand-cat" src="/images/Pui_cat.png" alt="" /> iwashi_pui<span class="brand-dot">.</span></a>
       <nav class="nav-links" aria-label={isJa ? 'メインナビゲーション' : 'Main navigation'}>
         {nav.map(item => <a href={'/' + lang + item.href + (item.href === '' ? '/' : '/')} aria-current={path === '/' + lang + item.href + '/' ? 'page' : undefined}>{item.label}</a>)}
         <a class="lang" href={switchPath} lang={otherLang}>{isJa ? 'EN ↗' : '日本語 ↗'}</a>
