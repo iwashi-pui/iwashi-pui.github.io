@@ -1,21 +1,130 @@
----
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
 const pages = ['about','activities','projects','announcements','gallery','links'];
-export function getStaticPaths(){return ['about','activities','projects','announcements','gallery','links'].flatMap(page=>['ja','en'].map(lang=>({params:{lang,page}})));}
-const {lang}=Astro.params;
-const page=Astro.params.page as 'about' | 'activities' | 'projects' | 'announcements' | 'gallery' | 'links';
-const ja=lang==='ja';
-const data={
-about:ja?{eyebrow:'PROFILE',title:'プロフィール',lead:'このウェブサイトと、ここから発信する活動について。',heading:'はじめまして。',body:'iwashi_pui の個人公式ウェブサイトです。興味を持ったことを調べ、考え、試し、かたちにしていく活動を紹介します。プロフィールや関心分野などの詳細は、内容を整理しながら順次公開していきます。'}:{eyebrow:'PROFILE',title:'About',lead:'A little about this website and the activities shared here.',heading:'Hello, world.',body:'Welcome to the official personal website of iwashi_pui. This is a place to share interests, activities and projects. More profile details will be added as the site develops.'},
-activities:ja?{eyebrow:'WHAT I DO',title:'活動',lead:'コミュニティ、ものづくり、企画。さまざまな分野での活動。',heading:'興味を、行動に。',body:'Minecraftを中心としたコミュニティ活動、運営や企画、デジタルコンテンツ制作などに取り組んでいます。活動内容や役割、これまでの取り組みを整理して掲載していきます。'}:{eyebrow:'WHAT I DO',title:'Activities',lead:'Communities, creation and planning across different fields.',heading:'Turning interests into action.',body:'My activities include Minecraft communities, community operations, planning and digital content creation. More details and selected highlights will be added here.'},
-projects:ja?{eyebrow:'SELECTED WORKS',title:'プロジェクト',lead:'企画・開発・制作しているプロジェクトを紹介します。',heading:'Ideas in progress.',body:'現在、公開できるプロジェクト情報を整理しています。今後、各プロジェクトの概要、進捗状況、使用技術、関連リンクなどを掲載します。'}:{eyebrow:'SELECTED WORKS',title:'Projects',lead:'A look at projects I plan, build and create.',heading:'Ideas in progress.',body:'Project information is being prepared for publication. This page will include project descriptions, status, technologies and related links.'},
-announcements:ja?{eyebrow:'UPDATES',title:'お知らせ',lead:'ウェブサイトや活動に関する最新情報。',heading:'最新のお知らせ',body:'現在、掲載中のお知らせはありません。更新情報はこちらに掲載します。'}:{eyebrow:'UPDATES',title:'Announcements',lead:'The latest news from this website and my activities.',heading:'Latest updates',body:'There are no announcements yet. New updates will appear here.'},
-gallery:ja?{eyebrow:'VISUAL ARCHIVE',title:'ギャラリー',lead:'制作物、作品、活動の記録を集める場所です。',heading:'Coming into view.',body:'画像や作品の掲載準備中です。公開可能な制作物から順次追加していきます。'}:{eyebrow:'VISUAL ARCHIVE',title:'Gallery',lead:'A visual archive of selected works and activities.',heading:'Coming into view.',body:'The gallery is being prepared. Selected works will be added here.'},
-links:ja?{eyebrow:'ELSEWHERE',title:'リンク',lead:'ウェブ上の活動場所・関連リンクをまとめています。',heading:'Find me elsewhere.',body:'掲載する公式リンクを整理中です。確認済みのリンクのみ、順次追加します。'}:{eyebrow:'ELSEWHERE',title:'Links',lead:'A collection of websites and places to find me online.',heading:'Find me elsewhere.',body:'My official links are being organized. Verified links will be added here.'}
+export function getStaticPaths() {
+  return pages.flatMap(page => ['ja','en'].map(lang => ({ params: { lang, page } })));
+}
+const { lang } = Astro.params;
+const page = Astro.params.page as 'about' | 'activities' | 'projects' | 'announcements' | 'gallery' | 'links';
+const ja = lang === 'ja';
+
+const data = {
+  about: ja ? {
+    eyebrow: 'PROFILE',
+    title: 'プロフィール',
+    lead: 'iwashi_puiについて。',
+    heading: 'こんにちは、iwashi_puiです。',
+    body: [
+      'MinecraftやDiscordコミュニティを中心に、コミュニティ運営やプロジェクトの企画・管理、組織づくりなどに取り組んでいます。',
+      '活動では、単に企画を実行するだけでなく、仕組みを考え、継続的に運営できる環境をつくることを大切にしています。',
+      'また、PC・IT技術、プログラミング、AI、映像制作などにも関心があり、新しい技術やアイデアを実際の形にすることを目指しています。ソフトウェアだけでなく、ハードウェアに関することにも取り組んでいます。',
+      'このWebサイトでは、これまでの活動や現在進行中のプロジェクト、各種お知らせなどを発信していきます。'
+    ],
+    tagline: '流されず、鰯の群れの先頭で。'
+  } : {
+    eyebrow: 'PROFILE',
+    title: 'About',
+    lead: 'A little about iwashi_pui.',
+    heading: 'Hello, I’m iwashi_pui.',
+    body: [
+      'I work on community management, project planning and coordination, and organizational development, mainly around Minecraft and Discord communities.',
+      'I value not only carrying out ideas, but also designing systems and creating environments that can be operated sustainably.',
+      'I am also interested in PC and IT, programming, AI, and video production. I enjoy turning new technologies and ideas into tangible results, working with both software and hardware.',
+      'This website shares my past activities, ongoing projects, and announcements.'
+    ],
+    tagline: 'Stay true. Lead the school of sardines.'
+  },
+  activities: ja ? {
+    eyebrow: 'WHAT I DO',
+    title: '活動',
+    lead: 'コミュニティ運営を中心とした、これまでの活動を紹介します。',
+    heading: '活動一覧',
+    sections: [
+      { title: 'MTR Global Server Alliance', paragraphs: [
+        '私は、MTTSで初めて管理者業務を経験しました。一般ユーザーだった頃には想像もできなかった、管理者業務ならではの苦労を知りました。',
+        '知り合いの管理者からも、管理者業務は大変だという声を多く聞いてきました。そこで、MTR界隈の管理者が集まり、互いのノウハウを共有して管理者の負担を少しでも減らすこと、荒らしなどの迷惑行為に一つのサーバーだけでなく連合として毅然と対応すること、そしてサーバー間の交流や移動を促進し、界隈全体を盛り上げることを目標に、2026年3月に設立しました。',
+        '現在、私は常任理事として、会議の進行、荒らしへの対応、各サーバー間の調整などを担当しています。今後も、MTR界隈がさらに広がり、発展していくことを目指して活動していきます。'
+      ], linkLabel: '公式ホームページ', url: 'https://sites.google.com/view/mc-mgsa' },
+      { title: 'MTR Japan Nexus', paragraphs: [
+        'MTTSでは、サーバーの確保が難しくなったことや経済的な問題を背景に、2026年9月、MTR Japan ServerおよびJapanitureCraftの2サーバーと合併し、新たにMTR Japan Nexusとして活動を開始しました。',
+        '私は、MTTSやMGSAでの経験に加え、日常生活で得た経験も活かしながら管理者業務に取り組んでいます。管理者の中でも比較的高い頻度で活動し、お問い合わせへの対応、管理者間の仲裁、Builderとの連携、ルールづくりなどを進めてきました。',
+        '今後も、MTR Japan Nexusの管理者として、責任をもって業務を遂行していきます。'
+      ], linkLabel: '公式ルールブック・案内', url: 'https://warudora.github.io/MJX-/' },
+      { title: 'New MTR Technology & Transport Server', paragraphs: [
+        '私が初めて管理業務を担当したサーバーです。もともとは、Oyama142857氏が主導した「Technology & Transport Server」というプロジェクトを復活させたものです。',
+        'このサーバーでは、MTRにテクノロジーを活用することを前面に打ち出して活動してきました。また、公式SNSでの情報発信にも積極的に取り組み、総再生回数は1万回を超えました。これは、国内のMTRサーバーとしては異例の実績です。',
+        '管理者業務では迅速な対応を最優先し、MTRサーバーの中でも随一の対応速度を目指してきました。現在は前述のとおりMTR Japan Nexusへと合併し、MTTSで培ったノウハウを活かして活動しています。'
+      ], linkLabel: '公式ホームページ', url: 'https://sites.google.com/view/mc-tts/' },
+      { title: 'MTR Japan Users', paragraphs: [
+        'MTTSのMTR Japan Nexusへの合併に伴い、MTR Japan Usersの管理者の方からお誘いいただき、こちらでも管理者業務に携わっています。',
+        '現在はMJXでの活動を最優先としているため、MTR Japan Usersでの活動はまだ多くありません。今後は、日本のMTR界隈をさらに盛り上げるため、サーバー内の活性化を重視して活動していきます。'
+      ], linkLabel: '公式Wiki', url: 'https://mtrwiki.miraheze.org/' },
+      { title: 'ブログ', paragraphs: [
+        '自分の心に大きな動きがあったとき、その思いや考えを書き留めておきたいと思い、ブログを始めました。',
+        '更新は不定期ですが、お時間のあるときに読んでいただければ幸いです。'
+      ], linkLabel: 'iwashi_puiのブログ', url: 'https://iwashi-pui.hatenablog.jp/' }
+    ]
+  } : {
+    eyebrow: 'WHAT I DO',
+    title: 'Activities',
+    lead: 'A selection of my community and project activities.',
+    heading: 'Activities',
+    sections: [
+      { title: 'MTR Global Server Alliance', paragraphs: ['I first experienced server administration at MTTS. The work revealed challenges that I had never imagined as an ordinary player. In March 2026, MTR server administrators came together to share operational knowledge, reduce the burden on individual administrators, coordinate responses to disruptive behavior, and help the wider MTR community grow.', 'I currently serve as a standing board member, helping facilitate meetings, respond to disruptive behavior, and coordinate between member servers.'], linkLabel: 'Official website', url: 'https://sites.google.com/view/mc-mgsa' },
+      { title: 'MTR Japan Nexus', paragraphs: ['In September 2026, MTTS merged with MTR Japan Server and JapanitureCraft in response to server capacity and financial challenges, forming MTR Japan Nexus.', 'I contribute to administration by drawing on my experience with MTTS and MGSA, as well as lessons from everyday life. My work has included responding to inquiries, mediating between administrators, coordinating with builders, and developing rules.'], linkLabel: 'Official rules and information', url: 'https://warudora.github.io/MJX-/' },
+      { title: 'New MTR Technology & Transport Server', paragraphs: ['This was the first server where I took on administrative responsibilities. It revived the Technology & Transport Server project originally led by Oyama142857.', 'The server emphasized the use of technology with MTR. I also worked on social media communications, which achieved more than 10,000 total views. The project later merged into MTR Japan Nexus, where I continue to apply the experience and knowledge gained at MTTS.'], linkLabel: 'Official website', url: 'https://sites.google.com/view/mc-tts/' },
+      { title: 'MTR Japan Users', paragraphs: ['Following the merger of MTTS into MTR Japan Nexus, I was invited by an MTR Japan Users administrator to take part in its administration as well.', 'My current focus is on MJX, so my activities here have been limited so far. I hope to help make the Japanese MTR community even more active.'], linkLabel: 'Official Wiki', url: 'https://mtrwiki.miraheze.org/' },
+      { title: 'Blog', paragraphs: ['I started writing a blog as a place to record thoughts and feelings when something makes a significant impact on me.', 'Posts are irregular, but I hope you will take a look whenever you have time.'], linkLabel: 'iwashi_pui’s blog', url: 'https://iwashi-pui.hatenablog.jp/' }
+    ]
+  },
+  projects: ja ? { eyebrow:'SELECTED WORKS', title:'プロジェクト', lead:'企画・開発・制作しているプロジェクトを紹介します。', heading:'随時更新します。', body:'公開できるプロジェクト情報を整理し、準備ができたものから順次掲載していきます。' } : { eyebrow:'SELECTED WORKS', title:'Projects', lead:'A look at projects I plan, build and create.', heading:'Coming soon.', body:'Project information will be added as it is ready for publication.' },
+  announcements: ja ? { eyebrow:'UPDATES', title:'お知らせ', lead:'ウェブサイトや活動に関する最新情報。', heading:'随時更新します。', body:'活動報告や重要なお知らせなどを、随時掲載していきます。' } : { eyebrow:'UPDATES', title:'Announcements', lead:'The latest news from this website and my activities.', heading:'Coming soon.', body:'Activity reports and important announcements will be published here.' },
+  gallery: ja ? { eyebrow:'VISUAL ARCHIVE', title:'ギャラリー', lead:'制作物、作品、活動の記録を集める場所です。', heading:'随時更新します。', body:'公開できる画像や作品を整理し、順次追加していきます。' } : { eyebrow:'VISUAL ARCHIVE', title:'Gallery', lead:'A visual archive of selected works and activities.', heading:'Coming soon.', body:'Images and selected works will be added here.' },
+  links: ja ? {
+    eyebrow:'ELSEWHERE', title:'リンク', lead:'活動しているコミュニティや関連サイトへのリンクです。', heading:'関連リンク',
+    links: [
+      { title:'MTR Global Server Alliance', label:'公式ホームページ', url:'https://sites.google.com/view/mc-mgsa' },
+      { title:'MTR Japan Nexus', label:'公式ルールブック・案内', url:'https://warudora.github.io/MJX-/' },
+      { title:'New MTR Technology & Transport Server', label:'公式ホームページ', url:'https://sites.google.com/view/mc-tts/' },
+      { title:'MTR Japan Users', label:'公式Wiki', url:'https://mtrwiki.miraheze.org/' },
+      { title:'はてなブログ', label:'iwashi_puiのブログ', url:'https://iwashi-pui.hatenablog.jp/' }
+    ]
+  } : {
+    eyebrow:'ELSEWHERE', title:'Links', lead:'Links to communities and related websites.', heading:'Related links',
+    links: [
+      { title:'MTR Global Server Alliance', label:'Official website', url:'https://sites.google.com/view/mc-mgsa' },
+      { title:'MTR Japan Nexus', label:'Official rules and information', url:'https://warudora.github.io/MJX-/' },
+      { title:'New MTR Technology & Transport Server', label:'Official website', url:'https://sites.google.com/view/mc-tts/' },
+      { title:'MTR Japan Users', label:'Official Wiki', url:'https://mtrwiki.miraheze.org/' },
+      { title:'Hatena Blog', label:'iwashi_pui’s blog', url:'https://iwashi-pui.hatenablog.jp/' }
+    ]
+  }
 };
-const content=data[page];
+
+const content = data[page];
 ---
 <BaseLayout lang={lang} title={`${content.title} | iwashi_pui`} description={content.lead}>
-  <section class="page-hero wrap"><div class="eyebrow">{content.eyebrow} <span class="page-number">/ 0{pages.indexOf(page)+1}</span></div><h1 class="gradient">{content.title}</h1><p class="lead">{content.lead}</p></section>
-  <section class="section wrap page-content"><div class="content-panel reveal-on-scroll is-visible"><div class="panel-marker">◈ &nbsp; IWASHI_PUI</div><h2>{content.heading}</h2><p>{content.body}</p></div></section>
+  <section class="page-hero wrap">
+    <div class="eyebrow">{content.eyebrow} <span class="page-number">/ 0{pages.indexOf(page)+1}</span></div>
+    <h1 class="gradient">{content.title}</h1>
+    <p class="lead">{content.lead}</p>
+  </section>
+  <section class="section wrap page-content">
+    <div class="content-panel reveal-on-scroll is-visible">
+      <div class="panel-marker">◈ &nbsp; IWASHI_PUI</div>
+      <h2>{content.heading}</h2>
+      {'body' in content && Array.isArray(content.body) && content.body.map(paragraph => <p>{paragraph}</p>)}
+      {'body' in content && typeof content.body === 'string' && <p>{content.body}</p>}
+      {'tagline' in content && <p class="tagline">{content.tagline}</p>}
+      {'sections' in content && <div class="activity-list">{content.sections.map(section => <article class="activity-item">
+        <h3>{section.title}</h3>
+        {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        <p><a href={section.url} target="_blank" rel="noopener noreferrer">{section.linkLabel} ↗</a></p>
+      </article>)}</div>}
+      {'links' in content && <div class="link-list">{content.links.map(item => <article class="link-item">
+        <h3>{item.title}</h3>
+        <a href={item.url} target="_blank" rel="noopener noreferrer">{item.label} ↗</a>
+      </article>)}</div>}
+    </div>
+  </section>
 </BaseLayout>
