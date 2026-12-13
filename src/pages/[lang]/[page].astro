@@ -1,18 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-export function getStaticPaths(){return ['about','activities','projects','announcements'].flatMap(page=>['ja','en'].map(lang=>({params:{lang,page}})));}
-const {lang,page}=Astro.params;
+const pages = ['about','activities','projects','announcements','gallery','links'];
+export function getStaticPaths(){return pages.flatMap(page=>['ja','en'].map(lang=>({params:{lang,page}})));}
+const {lang}=Astro.params;
+const page=Astro.params.page;
 const ja=lang==='ja';
 const data={
-about:ja?['プロフィール','アイデアや技術への関心を起点に、さまざまな活動や制作に取り組んでいます。','このページでは、プロフィール・関心分野・外部リンクなどを順次公開していきます。']:['About','I explore ideas, technology and creative projects through a range of independent activities.','This page will introduce my profile, interests and links.'],
-activities:ja?['活動','コミュニティ運営、Minecraft、企画・制度設計など、幅広い分野で活動しています。','活動内容や役割、これまでの取り組みを今後掲載します。']:['Activities','Community management, Minecraft, project planning and system design are among my areas of activity.','More details about activities and roles will be added here.'],
-projects:ja?['プロジェクト','企画・開発・制作中のプロジェクトを紹介します。','各プロジェクトの概要、進捗状況、使用技術、関連リンクなどを掲載予定です。']:['Projects','A collection of projects I plan, build and create.','Project descriptions, status, technologies and related links will be added here.'],
-announcements:ja?['お知らせ','活動やウェブサイトに関する更新情報を掲載します。','現在、お知らせはありません。']:['Announcements','Updates about my activities and this website.','There are no announcements yet.']
+about:ja?{eyebrow:'PROFILE',title:'プロフィール',lead:'このウェブサイトと、ここから発信する活動について。',heading:'はじめまして。',body:'iwashi_pui の個人公式ウェブサイトです。興味を持ったことを調べ、考え、試し、かたちにしていく活動を紹介します。プロフィールや関心分野などの詳細は、内容を整理しながら順次公開していきます。'}:{eyebrow:'PROFILE',title:'About',lead:'A little about this website and the activities shared here.',heading:'Hello, world.',body:'Welcome to the official personal website of iwashi_pui. This is a place to share interests, activities and projects. More profile details will be added as the site develops.'},
+activities:ja?{eyebrow:'WHAT I DO',title:'活動',lead:'コミュニティ、ものづくり、企画。さまざまな分野での活動。',heading:'興味を、行動に。',body:'Minecraftを中心としたコミュニティ活動、運営や企画、デジタルコンテンツ制作などに取り組んでいます。活動内容や役割、これまでの取り組みを整理して掲載していきます。'}:{eyebrow:'WHAT I DO',title:'Activities',lead:'Communities, creation and planning across different fields.',heading:'Turning interests into action.',body:'My activities include Minecraft communities, community operations, planning and digital content creation. More details and selected highlights will be added here.'},
+projects:ja?{eyebrow:'SELECTED WORKS',title:'プロジェクト',lead:'企画・開発・制作しているプロジェクトを紹介します。',heading:'Ideas in progress.',body:'現在、公開できるプロジェクト情報を整理しています。今後、各プロジェクトの概要、進捗状況、使用技術、関連リンクなどを掲載します。'}:{eyebrow:'SELECTED WORKS',title:'Projects',lead:'A look at projects I plan, build and create.',heading:'Ideas in progress.',body:'Project information is being prepared for publication. This page will include project descriptions, status, technologies and related links.'},
+announcements:ja?{eyebrow:'UPDATES',title:'お知らせ',lead:'ウェブサイトや活動に関する最新情報。',heading:'最新のお知らせ',body:'現在、掲載中のお知らせはありません。更新情報はこちらに掲載します。'}:{eyebrow:'UPDATES',title:'Announcements',lead:'The latest news from this website and my activities.',heading:'Latest updates',body:'There are no announcements yet. New updates will appear here.'},
+gallery:ja?{eyebrow:'VISUAL ARCHIVE',title:'ギャラリー',lead:'制作物、作品、活動の記録を集める場所です。',heading:'Coming into view.',body:'画像や作品の掲載準備中です。公開可能な制作物から順次追加していきます。'}:{eyebrow:'VISUAL ARCHIVE',title:'Gallery',lead:'A visual archive of selected works and activities.',heading:'Coming into view.',body:'The gallery is being prepared. Selected works will be added here.'},
+links:ja?{eyebrow:'ELSEWHERE',title:'リンク',lead:'ウェブ上の活動場所・関連リンクをまとめています。',heading:'Find me elsewhere.',body:'掲載する公式リンクを整理中です。確認済みのリンクのみ、順次追加します。'}:{eyebrow:'ELSEWHERE',title:'Links',lead:'A collection of websites and places to find me online.',heading:'Find me elsewhere.',body:'My official links are being organized. Verified links will be added here.'}
 };
-const [heading,lead,body]=data[page];
-const labels={about:ja?'ABOUT':'ABOUT',activities:ja?'ACTIVITIES':'ACTIVITIES',projects:ja?'PROJECTS':'PROJECTS',announcements:ja?'NEWS':'NEWS'};
+const content=data[page];
 ---
-<BaseLayout lang={lang} title={`${heading} | iwashi_pui`} description={lead}>
-  <section class="page-hero wrap"><div class="eyebrow">{labels[page]}</div><h1 class="gradient">{heading}</h1><p class="lead">{lead}</p></section>
-  <section class="section wrap"><div class="content-panel"><h2>{ja?'準備中':'Coming Soon'}</h2><p>{body}</p></div></section>
+<BaseLayout lang={lang} title={`${content.title} | iwashi_pui`} description={content.lead}>
+  <section class="page-hero wrap"><div class="eyebrow">{content.eyebrow} <span class="page-number">/ 0{pages.indexOf(page)+1}</span></div><h1 class="gradient">{content.title}</h1><p class="lead">{content.lead}</p></section>
+  <section class="section wrap page-content"><div class="content-panel reveal-on-scroll is-visible"><div class="panel-marker">◈ &nbsp; IWASHI_PUI</div><h2>{content.heading}</h2><p>{content.body}</p></div></section>
 </BaseLayout>
