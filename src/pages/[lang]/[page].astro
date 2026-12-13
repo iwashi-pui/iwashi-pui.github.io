@@ -154,15 +154,14 @@ const seoDescription = seoDescriptions[page];
     </div>
   </section>
 
-  {page === 'announcements' && <script>
+  <script>
     const root = document.getElementById('announcements-live-list');
     if (root) {
       const lang = root.dataset.lang === 'en' ? 'en' : 'ja';
       const key = 'sb_publishable_4Vn7_XpadnIr_NzOWGSuFQ_xZEroYJt';
-      const url = 'https://gxgfeotfwhmulsooxjeq.supabase.co/rest/v1/announcements?select=id,title_ja,title_en,body_ja,body_en,pinned,published_at&status=eq.published&order=pinned.desc,published_at.desc';
-      const escapeText = (value) => String(value ?? '');
-      fetch(url, { headers: { apikey: key, Authorization: 'Bearer ' + key } })
-        .then(response => { if (!response.ok) throw new Error('Fetch failed'); return response.json(); })
+      const endpoint = 'https://gxgfeotfwhmulsooxjeq.supabase.co/rest/v1/announcements?select=id,title_ja,title_en,body_ja,body_en,pinned,published_at&status=eq.published&order=pinned.desc,published_at.desc';
+      fetch(endpoint, { headers: { apikey: key, Authorization: 'Bearer ' + key } })
+        .then(response => { if (!response.ok) throw new Error('Request failed'); return response.json(); })
         .then(items => {
           root.replaceChildren();
           if (!items.length) {
@@ -172,71 +171,28 @@ const seoDescription = seoDescriptions[page];
             root.append(empty); return;
           }
           for (const item of items) {
-            const article = document.createElement('article');
-            article.className = 'public-announcement';
-            const meta = document.createElement('div');
-            meta.className = 'public-announcement-meta';
+            const article = document.createElement('article'); article.className = 'public-announcement';
+            const meta = document.createElement('div'); meta.className = 'public-announcement-meta';
             const date = item.published_at ? new Date(item.published_at).toLocaleDateString(lang === 'ja' ? 'ja-JP' : 'en-US', {year:'numeric',month:'short',day:'numeric'}) : '';
             meta.textContent = (item.pinned ? (lang === 'ja' ? '◆ 重要なお知らせ　' : '◆ PINNED　') : '') + date;
-            const title = document.createElement('h3');
-            title.textContent = escapeText(lang === 'ja' ? item.title_ja : (item.title_en || item.title_ja));
-            const body = document.createElement('p');
-            body.className = 'public-announcement-body';
-            body.textContent = escapeText(lang === 'ja' ? item.body_ja : (item.body_en || item.body_ja));
+            const title = document.createElement('h3'); title.textContent = lang === 'ja' ? item.title_ja : (item.title_en || item.title_ja);
+            const body = document.createElement('p'); body.className = 'public-announcement-body'; body.textContent = lang === 'ja' ? item.body_ja : (item.body_en || item.body_ja);
             article.append(meta,title,body); root.append(article);
           }
         })
         .catch(() => {
-          root.replaceChildren();
-          const error = document.createElement('p');
-          error.className = 'announcement-loading';
+          root.replaceChildren(); const error = document.createElement('p'); error.className = 'announcement-loading';
           error.textContent = lang === 'ja' ? 'お知らせを読み込めませんでした。時間をおいて再度お試しください。' : 'Announcements could not be loaded. Please try again later.';
           root.append(error);
         });
     }
-  </script>}
-
-
-  {page === 'announcements' && <script>
-    const root = document.getElementById('announcements-live-list');
-    if (root) {
-      const lang = root.dataset.lang === 'en' ? 'en' : 'ja';
-      const key = 'sb_publishable_4Vn7_XpadnIr_NzOWGSuFQ_xZEroYJt';
-      const url = 'https://gxgfeotfwhmulsooxjeq.supabase.co/rest/v1/announcements?select=id,title_ja,title_en,body_ja,body_en,pinned,published_at&status=eq.published&order=pinned.desc,published_at.desc';
-      const escapeText = (value) => String(value ?? '');
-      fetch(url, { headers: { apikey: key, Authorization: 'Bearer ' + key } })
-        .then(response => { if (!response.ok) throw new Error('Fetch failed'); return response.json(); })
-        .then(items => {
-          root.replaceChildren();
-          if (!items.length) {
-            const empty = document.createElement('p');
-            empty.className = 'announcement-loading';
-            empty.textContent = lang === 'ja' ? '現在、公開中のお知らせはありません。' : 'There are no announcements at the moment.';
-            root.append(empty); return;
-          }
-          for (const item of items) {
-            const article = document.createElement('article');
-            article.className = 'public-announcement';
-            const meta = document.createElement('div');
-            meta.className = 'public-announcement-meta';
-            const date = item.published_at ? new Date(item.published_at).toLocaleDateString(lang === 'ja' ? 'ja-JP' : 'en-US', {year:'numeric',month:'short',day:'numeric'}) : '';
-            meta.textContent = (item.pinned ? (lang === 'ja' ? '◆ 重要なお知らせ　' : '◆ PINNED　') : '') + date;
-            const title = document.createElement('h3');
-            title.textContent = escapeText(lang === 'ja' ? item.title_ja : (item.title_en || item.title_ja));
-            const body = document.createElement('p');
-            body.className = 'public-announcement-body';
-            body.textContent = escapeText(lang === 'ja' ? item.body_ja : (item.body_en || item.body_ja));
-            article.append(meta,title,body); root.append(article);
-          }
-        })
-        .catch(() => {
-          root.replaceChildren();
-          const error = document.createElement('p');
-          error.className = 'announcement-loading';
-          error.textContent = lang === 'ja' ? 'お知らせを読み込めませんでした。時間をおいて再度お試しください。' : 'Announcements could not be loaded. Please try again later.';
-          root.append(error);
-        });
-    }
-  </script>}
-
+  </script>
+  <style>
+    .public-announcements{display:grid;gap:14px;margin-top:24px}
+    .public-announcement{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel,rgba(255,255,255,.025))}
+    .public-announcement-meta{font-size:.75rem;color:var(--accent);font-weight:750;letter-spacing:.04em;margin-bottom:9px}
+    .public-announcement h3{font-size:1.2rem;margin:0 0 12px;overflow-wrap:anywhere}
+    .public-announcement-body{margin:0;white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere}
+    .announcement-loading{color:var(--muted);line-height:1.8}
+  </style>
 </BaseLayout>
