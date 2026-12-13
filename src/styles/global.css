@@ -463,3 +463,25 @@ a, button { touch-action: manipulation; }
 @media (hover: none) {
   .card:hover, .button:hover, .home-news-card:hover { transform: none; }
 }
+
+
+/* Progressive enhancement: content stays visible if JavaScript is unavailable. */
+.reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+html.js-enabled .reveal-on-scroll:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+html.js-enabled .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js-enabled .reveal-on-scroll,
+  html.js-enabled .reveal-on-scroll:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+}
