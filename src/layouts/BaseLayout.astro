@@ -16,7 +16,15 @@ const canonical = `https://iwashi-pui.github.io${path}`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#071526" />
+    <meta name="theme-color" content="#071526" id="theme-color-meta" />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem("iwashi-theme");
+        const theme = saved === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="iwashi_pui Official Website" />
@@ -35,11 +43,31 @@ const canonical = `https://iwashi-pui.github.io${path}`;
       <nav class="nav-links" aria-label={isJa ? 'メインナビゲーション' : 'Main navigation'}>
         {nav.map(item => <a href={'/' + lang + item.href + (item.href === '' ? '/' : '/')} aria-current={path === '/' + lang + item.href + '/' ? 'page' : undefined}>{item.label}</a>)}
         <a class="lang" href={switchPath} lang={otherLang}>{isJa ? 'EN ↗' : '日本語 ↗'}</a>
+        <button class="theme-toggle" type="button" aria-label={isJa ? 'ライトモードに切り替え' : 'Switch to light mode'} aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">{isJa ? 'ライト' : 'LIGHT'}</span></button>
       </nav>
     </div></header>
     <main id="main-content"><slot /></main>
-    <footer class="site-footer"><div class="wrap footer-row"><div><a class="footer-brand" href={'/' + lang + '/'}>◈ iwashi_pui</a><p>{isJa ? 'アイデアをつなぎ、未来をつくる。' : 'Connecting Ideas. Creating the Future.'}</p></div><div class="footer-meta"><span>© {new Date().getFullYear()} iwashi_pui</span><span>{isJa ? '個人公式ウェブサイト' : 'Independent personal website'}</span></div></div></footer>
+    <footer class="site-footer"><div class="wrap footer-row"><div><a class="footer-brand" href={'/' + lang + '/'}>◈ iwashi_pui</a><p>{isJa ? 'アイデアをつなぎ、未来をつくる。' : 'Connecting Ideas. Creating the Future.'}</p></div><div class="footer-meta"><span>© {new Date().getFullYear()} iwashi_pui</span><span>{isJa ? '個人公式ウェブサイト' : 'Independent personal website'}</span></div><p class="ai-disclosure">{isJa ? 'このホームページの制作に、一部AIを使用しています。' : 'AI was used in part to create this website.'}</p></div></footer>
     <script>
+      const themeButton = document.querySelector('.theme-toggle');
+      const themeMeta = document.querySelector('#theme-color-meta');
+      const setTheme = (theme) => {
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        localStorage.setItem('iwashi-theme', theme);
+        if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#eef6fc' : '#071526');
+        if (themeButton) {
+          const light = theme === 'light';
+          themeButton.setAttribute('aria-pressed', String(light));
+          themeButton.setAttribute('aria-label', light ? 'ダークモードに切り替え' : 'ライトモードに切り替え');
+          const icon = themeButton.querySelector('.theme-icon');
+          const label = themeButton.querySelector('.theme-label');
+          if (icon) icon.textContent = light ? '☾' : '☼';
+          if (label) label.textContent = light ? 'DARK' : 'LIGHT';
+        }
+      };
+      if (themeButton) themeButton.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
+      setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
       const revealItems = document.querySelectorAll('.reveal-on-scroll');
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const observer = new IntersectionObserver((entries) => {
