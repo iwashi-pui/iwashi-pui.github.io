@@ -1,3 +1,22 @@
 ---
-return Astro.redirect('/ja/');
+const fallback = '/ja/';
 ---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="0;url=/ja/" />
+    <title>iwashi_pui Official Website</title>
+    <script is:inline>
+      (() => {
+        const language = (navigator.languages && navigator.languages[0]) || navigator.language || 'ja';
+        window.location.replace(language.toLowerCase().startsWith('en') ? '/en/' : '/ja/');
+      })();
+    </script>
+  </head>
+  <body>
+    <p>ページを移動しています。 / Redirecting…</p>
+    <p><a href={fallback}>日本語で開く / Continue in Japanese</a></p>
+  </body>
+</html>
