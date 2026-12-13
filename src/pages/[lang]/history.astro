@@ -20,7 +20,12 @@ const groups = ja ? [
       { date: '2000年代', title: '誕生・機械との出会い', body: ['生まれる。小さなころから機械に興味を持ち、小学2年生のころには、先生からPCを使った舞台裏の担当を任される。'] },
       { date: '2020年代', title: '初めてのPC', body: ['コロナ禍の真っ只中に初めてのPCを購入。PCに関する知識を少しずつ蓄えていく。'] },
       { date: '2023年', title: 'MTRとの出会い', body: ['MTRと出会い、旧TTSに招待されて活動を見学する。しかし、当時のPCでは性能が足りず、参加を断念。', '旧TTSの現Oyama氏から「加山鉄道」の権利を譲り受ける。参加できない間も準備を進めるため、準備会社「加山仁所鉄道管理株式会社」を設立した。', '旧TTSはテスト公開で長くは続かず、加山鉄道も早期に活動を終えることとなった。それでも、以降MTRへの興味を持ち続ける。'] },
-      { date: '2025年', title: '新メインPCを自作', body: ['念願の高性能PCを自作。ようやくMTRに参加できる環境が整う。', 'MJaSに参加し、Builder試験を受験。初回は不合格となるが、翌月の再試験で「仮合格」となる。後になって、例外的な処置だったと知る。'] }
+      { date: '2025年', title: '新メインPCを自作', body: ['念願の高性能PCを自作。ようやくMTRに参加できる環境が整う。'] },
+      { date: '2025年', title: 'MJaSに参加', body: ['MJaSに参加し、Builder試験を受験。初回は不合格となるが、翌月の再試験で「仮合格」となる。後になって、例外的な処置だったと知る。'] },
+      { date: '2025年 12月14日', title: 'いわし不動産を設立', body: ['Builderとして鉄道建築を行う権利がなかったため、実績を残そうと考え、不動産事業を開始する。'], related: { href: '#mjas', label: 'MJaSでの活動の詳細を見る' } },
+      { date: '2025年 12月', title: 'MTTSを設立', body: ['MJaS以外のコミュニティを目指し、現Oyama氏とともにMTTSを設立。初めてMinecraftサーバーとDiscordサーバーの運営を担う。'], related: { href: '#mtts', label: 'MTTSでの活動の詳細を見る' } },
+      { date: '2026年 3月', title: 'MGSA構想が始動', body: ['サーバー間の連携を強め、管理者の負担を減らすための構想が動き出す。'], related: { href: '#mgsa', label: 'MGSAの設立と活動の詳細を見る' } },
+      { date: '2026年 9月27日', title: 'MJXへ統合', body: ['MJaS・JNCとの合併により、MTTSはMJXへと生まれ変わる。加山鉄道も同日、廃業となった。'], related: { href: '#mtts', label: 'MTTSの終盤の歩みを見る' } }
     ]
   },
   {
@@ -73,7 +78,12 @@ const groups = ja ? [
       { date: '2000s', title: 'Born with an interest in machines', body: ['Born in the 2000s. I was interested in machines from an early age. In second grade, a teacher entrusted me with backstage work using a PC.'] },
       { date: '2020s', title: 'My first PC', body: ['I bought my first PC during the COVID-19 pandemic and gradually built up my knowledge of computers.'] },
       { date: '2023', title: 'Discovering MTR', body: ['I discovered MTR and was invited to the former TTS to observe its activities. However, my PC was not powerful enough to participate.', 'I received the rights to “Kayama Railway” from Oyama, who is now associated with the former TTS. To prepare for a future opportunity, I established a preparatory company, Kayama Railway Management Co., Ltd. (加山仁所鉄道管理株式会社).', 'The former TTS was a test release and did not last long, so Kayama Railway soon came to an end. My interest in MTR continued.'] },
-      { date: '2025', title: 'Building a new main PC', body: ['I built the high-performance PC I had long wanted, finally making it possible to participate in MTR.', 'I joined MJaS and took the Builder exam. I failed on my first attempt, then received a “provisional pass” on the retest the following month. I later learned that this had been an exceptional arrangement.'] }
+      { date: '2025', title: 'Building a new main PC', body: ['I built the high-performance PC I had long wanted, finally making it possible to participate in MTR.'] },
+      { date: '2025', title: 'Joined MJaS', body: ['I joined MJaS and took the Builder exam. I failed on my first attempt, then received a “provisional pass” on the retest the following month. I later learned that this had been an exceptional arrangement.'] },
+      { date: 'Dec 14, 2025', title: 'Founded iwashi Real Estate', body: ['Unable to build railways as a Builder, I started a real-estate business to establish a track record.'], related: { href: '#mjas', label: 'Explore my time at MJaS' } },
+      { date: 'Dec 2025', title: 'Founded MTTS', body: ['Together with Oyama, I founded a community outside MJaS. It was my first experience operating Minecraft and Discord servers.'], related: { href: '#mtts', label: 'Explore the MTTS timeline' } },
+      { date: 'Mar 2026', title: 'MGSA concept takes shape', body: ['An initiative began to strengthen cooperation between servers and reduce the workload on administrators.'], related: { href: '#mgsa', label: 'Explore the MGSA timeline' } },
+      { date: 'Sep 27, 2026', title: 'Merged into MJX', body: ['MTTS merged with MJaS and JNC to become MJX. Kayama Railway also closed on the same day.'], related: { href: '#mtts', label: 'See the final chapter of MTTS' } }
     ]
   },
   {
@@ -167,6 +177,7 @@ const pcSpecs = [
           <div class="history-event-date">{event.date}</div>
           <h3>{event.title}</h3>
           {event.body.map(paragraph => <p>{paragraph}</p>)}
+          {'related' in event && event.related && <a class="history-related-link" href={event.related.href}>{event.related.label}<span aria-hidden="true"> ↗</span></a>}
         </div>
       </article>)}
     </div>
@@ -219,6 +230,8 @@ const pcSpecs = [
     .history-event-date { color: var(--accent); font-size: .76rem; font-weight: 850; letter-spacing: .08em; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
     .history-event-card h3 { margin: 0 0 12px; font-size: 1.13rem; }
     .history-event-card p { margin: 8px 0 0; color: var(--muted); line-height: 1.85; white-space: pre-line; }
+    .history-related-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; padding: 9px 13px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 999px; color: var(--accent); text-decoration: none; font-size: .82rem; font-weight: 750; transition: background .25s, border-color .25s, transform .25s; }
+    .history-related-link:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); border-color: var(--accent); transform: translateX(3px); }
     .pc-specs-card { max-width: 900px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 22px; background: var(--panel); box-shadow: 0 20px 55px #00000020; }
     .pc-specs-top { display: grid; gap: 9px; padding: clamp(22px, 4vw, 34px); background: radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 58%), linear-gradient(135deg, color-mix(in srgb, var(--panel) 75%, var(--accent) 10%), var(--panel)); border-bottom: 1px solid var(--line); }
     .pc-specs-top strong { font-size: clamp(1.6rem, 5vw, 2.7rem); letter-spacing: -.045em; }
