@@ -1,0 +1,120 @@
+---
+import '../styles/global.css';
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071526" id="theme-color-meta" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="お探しのページは見つかりませんでした。iwashi_pui Official Website." />
+    <title>404 - Page Not Found | iwashi_pui</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem('iwashi-theme'); } catch {}
+        const theme = saved === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#error-main">本文へスキップ</a>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="/ja/" aria-label="iwashi_pui ホーム">
+          <img class="brand-cat" src="/images/Pui_cat.png" alt="" /> iwashi_pui<span class="brand-dot">.</span>
+        </a>
+        <nav class="nav-links" aria-label="サイトナビゲーション">
+          <a href="/ja/">ホーム</a>
+          <a href="/en/" lang="en">EN</a>
+          <button class="theme-toggle" type="button" aria-label="ライトモードに切り替え" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">LIGHT</span></button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="error-main" class="error-main">
+      <div class="error-orbit error-orbit-one" aria-hidden="true"></div>
+      <div class="error-orbit error-orbit-two" aria-hidden="true"></div>
+      <section class="error-content wrap" aria-labelledby="error-title">
+        <div class="error-copy">
+          <p class="eyebrow"><span class="status-dot"></span>ERROR / 404</p>
+          <p class="error-code" aria-hidden="true">404</p>
+          <h1 id="error-title">ページが見つかりません。</h1>
+          <p class="error-message">お探しのページは存在しないか、移動または削除された可能性があります。URLをご確認いただくか、トップページからお探しください。</p>
+          <div class="error-en" lang="en">
+            <h2>Page not found.</h2>
+            <p>The page may have been moved, deleted, or the URL may be incorrect.</p>
+          </div>
+          <div class="error-actions">
+            <a class="button primary" href="/ja/">日本語トップへ <span aria-hidden="true">↗</span></a>
+            <a class="button" href="/en/" lang="en">Go to English home <span aria-hidden="true">↗</span></a>
+            <button class="text-back" type="button" id="back-button">前のページに戻る ←</button>
+          </div>
+        </div>
+        <div class="error-art">
+          <div class="error-art-glow" aria-hidden="true"></div>
+          <img src="/images/Pui_cat.png" alt="iwashi_puiのプロフィールイラスト" />
+          <span class="art-caption">DON'T WORRY, KEEP EXPLORING.</span>
+        </div>
+      </section>
+      <div class="error-bottom wrap"><span>© {year} iwashi_pui</span><span>STAY TRUE. LEAD THE SCHOOL OF SARDINES.</span></div>
+    </main>
+
+    <script>
+      const themeButton = document.querySelector('.theme-toggle');
+      const themeMeta = document.querySelector('#theme-color-meta');
+      const setTheme = (theme: 'dark' | 'light') => {
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        try { localStorage.setItem('iwashi-theme', theme); } catch {}
+        if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#eef6fc' : '#071526');
+        if (themeButton) {
+          const light = theme === 'light';
+          themeButton.setAttribute('aria-pressed', String(light));
+          themeButton.setAttribute('aria-label', light ? 'ダークモードに切り替え' : 'ライトモードに切り替え');
+          const icon = themeButton.querySelector('.theme-icon');
+          const label = themeButton.querySelector('.theme-label');
+          if (icon) icon.textContent = light ? '☾' : '☼';
+          if (label) label.textContent = light ? 'DARK' : 'LIGHT';
+        }
+      };
+      if (themeButton) themeButton.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
+      setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+      document.querySelector('#back-button')?.addEventListener('click', () => {
+        if (history.length > 1) history.back();
+        else window.location.assign('/ja/');
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .error-main{position:relative;isolation:isolate;min-height:calc(100svh - 150px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:clamp(48px,8vw,100px) 0 28px}
+  .error-content{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(24px,5vw,72px);flex:1}
+  .error-copy{max-width:660px}
+  .error-code{font-size:clamp(6rem,17vw,13rem);font-weight:900;letter-spacing:-.095em;line-height:.88;margin:22px 0 28px;color:transparent;background:linear-gradient(120deg,var(--accent),#a9a0ff 75%);background-clip:text;-webkit-background-clip:text}
+  .error-copy h1{font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.25;letter-spacing:-.045em;margin:0 0 16px}
+  .error-message,.error-en p{color:var(--muted);max-width:560px}
+  .error-en{margin-top:25px;padding-top:19px;border-top:1px solid var(--line)}
+  .error-en h2{font-size:1.1rem;margin:0 0 5px}
+  .error-en p{font-size:.9rem;margin:0}
+  .error-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+  .text-back{border:0;background:none;color:var(--muted);font:inherit;font-size:.86rem;cursor:pointer;padding:10px}
+  .text-back:hover{color:var(--accent2)}
+  .error-art{position:relative;min-height:330px;display:grid;place-items:center}
+  .error-art img{position:relative;z-index:1;width:min(100%,470px);max-height:440px;object-fit:contain;filter:drop-shadow(0 22px 42px #0003)}
+  .error-art-glow{position:absolute;width:min(75%,360px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#36b9f62c,transparent 68%);filter:blur(12px)}
+  .art-caption{position:absolute;bottom:0;right:0;color:var(--muted);font-size:.62rem;letter-spacing:.18em}
+  .error-orbit{position:absolute;z-index:-1;border:1px solid #36b9f61c;border-radius:50%;pointer-events:none}
+  .error-orbit-one{width:600px;height:600px;right:-230px;top:2%}
+  .error-orbit-two{width:420px;height:420px;right:-140px;top:15%;border-style:dashed}
+  .error-bottom{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:.65rem;letter-spacing:.12em;padding-top:25px;border-top:1px solid var(--line)}
+  @media(max-width:760px){.error-main{min-height:calc(100svh - 130px);padding-top:48px}.error-content{grid-template-columns:1fr;gap:10px}.error-code{font-size:clamp(6rem,25vw,9rem);margin:18px 0 22px}.error-art{min-height:220px;max-height:300px}.error-art img{max-height:280px;width:min(78%,340px)}.art-caption{right:5%;bottom:0}.error-bottom{flex-direction:column;gap:4px}.error-actions{gap:8px}}
+  @media(max-width:420px){.error-actions .button{width:100%}.text-back{padding-left:0}}
+  @media(prefers-reduced-motion:no-preference){.error-art img{animation:error-float 6s ease-in-out infinite}@keyframes error-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}}
+</style>
