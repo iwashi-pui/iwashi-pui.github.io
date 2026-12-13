@@ -59,6 +59,7 @@ const year = new Date().getFullYear();
         <div class="error-art">
           <div class="error-art-glow" aria-hidden="true"></div>
           <img src="/images/Pui_cat.png" alt="iwashi_puiのプロフィールイラスト" />
+          <img class="error-cat-friend" src="/images/pui_cat_yoru.png" alt="" aria-hidden="true" />
           <span class="art-caption">DON'T WORRY, KEEP EXPLORING.</span>
         </div>
       </section>
@@ -117,4 +118,27 @@ const year = new Date().getFullYear();
   @media(max-width:760px){.error-main{min-height:calc(100svh - 130px);padding-top:48px}.error-content{grid-template-columns:1fr;gap:10px}.error-code{font-size:clamp(6rem,25vw,9rem);margin:18px 0 22px}.error-art{min-height:220px;max-height:300px}.error-art img{max-height:280px;width:min(78%,340px)}.art-caption{right:5%;bottom:0}.error-bottom{flex-direction:column;gap:4px}.error-actions{gap:8px}}
   @media(max-width:420px){.error-actions .button{width:100%}.text-back{padding-left:0}}
   @media(prefers-reduced-motion:no-preference){.error-art img{animation:error-float 6s ease-in-out infinite}@keyframes error-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}}
+</style>
+
+<style>
+  .error-art { position: relative; }
+  .error-cat-friend {
+    position: absolute;
+    width: clamp(100px, 24vw, 210px);
+    right: -4%;
+    bottom: -5%;
+    z-index: 2;
+    filter: drop-shadow(0 12px 22px #0006);
+    animation: error-cat-float 6s ease-in-out infinite;
+  }
+  @keyframes error-cat-float {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(4deg); }
+  }
+  @media (max-width: 680px) {
+    .error-cat-friend { width: clamp(90px, 28vw, 140px); right: -2%; bottom: -2%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .error-cat-friend { animation: none; }
+  }
 </style>
