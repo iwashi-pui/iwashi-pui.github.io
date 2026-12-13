@@ -124,7 +124,7 @@ const content = data[page];
         {section.title.includes('Global Server Alliance') && <img class="activity-logo" src="/images/MGSA_Logo.png" alt="MTR Global Server Alliance logo" />}
         {section.title.includes('Technology & Transport') && <img class="activity-logo" src="/images/MTTS_logo.png" alt="Technology & Transport Server logo" />}
         <h3>{section.title}</h3>
-        {section.paragraphs.map(paragraph => <p>{paragraph}</p>}
+        {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
         <p><a href={section.url} target="_blank" rel="noopener noreferrer">{section.linkLabel} ↗</a></p>
       </article>)}</div>}
       {'links' in content && <div class="link-list">{content.links.map(item => <article class="link-item">
