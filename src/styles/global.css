@@ -150,3 +150,23 @@ body:before{animation:ambient-drift 18s ease-in-out infinite alternate}
 @media(max-width:900px){.hero-cinematic{min-height:700px;padding-inline:24px}.hero-cinematic .hero-content{padding-inline:0}.hero-side-note{right:16px}.hero-cinematic .hero-orbit{right:-24%}.hero-cinematic .orbit-two{right:-10%}.home-news-card{gap:18px}.closing-orb{right:-5%}}
 @media(max-width:600px){.hero-cinematic{min-height:720px;padding:70px 16px 100px}.hero-slogan{font-size:clamp(3.3rem,15vw,5.1rem)!important;line-height:1.17!important;margin-top:20px!important}.hero-kicker{font-size:.61rem;letter-spacing:.13em;margin-top:32px}.hero-eyebrow{font-size:.6rem;letter-spacing:.12em}.hero-side-note{display:none}.hero-cinematic .hero-orbit{right:-360px}.hero-cinematic .orbit-one{width:620px;height:620px}.hero-cinematic .orbit-two{width:450px;height:450px;right:-280px}.hero-scroll-cue{left:16px;bottom:22px}.hero-coordinate{right:16px;bottom:28px;font-size:.5rem}.home-news-section{padding-block:28px 38px}.home-news-card{display:grid;grid-template-columns:48px 1fr;gap:15px;padding:21px}.home-news-symbol{width:46px;height:46px;min-width:46px;font-size:1.5rem;border-radius:13px}.home-news-copy h2{font-size:1.4rem}.home-news-copy p{font-size:.82rem;line-height:1.7}.news-open{grid-column:2;border-left:0;border-top:1px solid var(--line);padding:12px 0 0;justify-content:space-between}.news-label{font-size:.58rem;gap:8px}.news-index{font-size:.52rem}.closing-section{min-height:250px;margin-block:50px 65px;padding:32px 25px}.closing-section p{max-width:75%;font-size:2rem}.closing-orb{width:150px;height:150px;right:-55px;opacity:.65}.visual-orbit{width:280px;height:130px}}
 @media(prefers-reduced-motion:reduce){.hero-slogan,.hero-slogan .gradient,.hero-kicker,.hero-eyebrow,.hero-cinematic .hero-content,.hero-glow,.hero-cinematic .hero-orbit,.hero-cinematic .hero-grid span:after,.home-news-symbol,.news-card-scan,.news-live-dot,.visual-orbit,.closing-orb,.closing-orb:before,.closing-orb:after,.hero-scroll-cue span{animation:none!important}.hero-slogan,.hero-kicker,.hero-eyebrow,.hero-cinematic .hero-content{opacity:1;filter:none;transform:none}}
+
+/* Pui cat and organization identity assets */
+.brand-cat{width:38px;height:38px;object-fit:contain;vertical-align:middle;border-radius:50%;margin-right:8px;mix-blend-mode:darken;filter:drop-shadow(0 0 10px #36b9f655)}
+.hero-cat-wrap{position:absolute;z-index:2;right:7%;bottom:12%;width:min(40vw,510px);pointer-events:none;animation:cat-arrive 1.4s .45s cubic-bezier(.2,.8,.2,1) both}
+.hero-cat{display:block;width:100%;height:auto;mix-blend-mode:darken;filter:drop-shadow(0 18px 38px #0005);animation:cat-float 7s ease-in-out infinite}
+.profile-cat{display:block;width:min(100%,560px);height:auto;margin:24px auto 30px;border-radius:20px;mix-blend-mode:darken;filter:drop-shadow(0 14px 32px #0002)}
+.activity-item{position:relative}
+.activity-logo{display:block;width:min(100%,220px);max-height:130px;object-fit:contain;object-position:left center;margin:4px 0 20px;border-radius:12px;mix-blend-mode:darken}
+.activity-logo.mjx-logo{mix-blend-mode:normal}
+.link-item{display:grid;grid-template-columns:112px 1fr;column-gap:22px;align-items:center}
+.link-item h3{align-self:end}
+.link-item>a{grid-column:2;align-self:start}
+.link-logo{grid-row:span 2;width:112px;height:88px;object-fit:contain;border-radius:12px;mix-blend-mode:darken}
+.link-logo.mjx-logo{mix-blend-mode:normal}
+@keyframes cat-arrive{from{opacity:0;transform:translate(35px,20px) scale(.92);filter:blur(8px)}to{opacity:1;transform:translate(0,0) scale(1);filter:blur(0)}}
+@keyframes cat-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+:root[data-theme="light"] .brand-cat,:root[data-theme="light"] .hero-cat,:root[data-theme="light"] .profile-cat,:root[data-theme="light"] .activity-logo,:root[data-theme="light"] .link-logo{mix-blend-mode:multiply}
+@media(max-width:900px){.hero-cat-wrap{right:2%;bottom:8%;width:min(42vw,390px);opacity:.88}.hero-slogan{max-width:72%}}
+@media(max-width:600px){.brand-cat{width:30px;height:30px}.hero-cat-wrap{right:4%;bottom:8%;width:min(58vw,280px);opacity:.7}.hero-slogan{max-width:100%}.link-item{grid-template-columns:82px 1fr;column-gap:15px}.link-logo{width:82px;height:72px}.activity-logo{width:min(100%,180px)}}
+@media(prefers-reduced-motion:reduce){.hero-cat-wrap,.hero-cat{animation:none!important}}
