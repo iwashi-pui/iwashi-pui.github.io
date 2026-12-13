@@ -1,49 +1,73 @@
 # iwashi_pui Official Website
 
-**Connecting Ideas. Creating the Future.**
+**流されず、鰯の群れの先頭で。**  
+*Stay true. Lead the school of sardines.*
 
-The public personal website of iwashi_pui, built with Astro and TypeScript.
+iwashi_pui の個人公式ウェブサイトです。Astro と TypeScript を使用し、日本語・英語の2言語で構築しています。
 
-## Website
+## ウェブサイト
 
-- Production URL: https://iwashi-pui.github.io/
-- Japanese: https://iwashi-pui.github.io/ja/
+- 本番サイト: https://iwashi-pui.github.io/
+- 日本語: https://iwashi-pui.github.io/ja/
 - English: https://iwashi-pui.github.io/en/
 
-The root page automatically selects Japanese or English based on the visitor's browser language. Both language versions have independent routes and content.
+トップページは、訪問者のブラウザー言語に応じて日本語または英語へ案内します。各言語のページは独立したURLを持ちます。
 
-## Sections
+## 主なコンテンツ
 
-- Home
-- About / Profile
-- Activities
-- Projects
-- Announcements
-- Gallery
-- Links
+- ホーム
+- プロフィール
+- 活動
+- プロジェクト
+- お知らせ
+- ギャラリー
+- リンク集
 
-## Local development
+## 技術構成
 
-Requires Node.js 20 or newer.
+- Astro 5
+- TypeScript
+- CSS
+- GitHub Actions / GitHub Pages
+- Supabase（管理者認証・お知らせデータ管理）
+
+## ローカルでの開発
+
+Node.js 20 以降が必要です。
 
 ```bash
 npm install
 npm run dev
 ```
 
-Run the type and content checks and build the static website:
+型・コンテンツの検査と静的サイトのビルド:
 
 ```bash
 npm run check
 npm run build
 ```
 
-The production files are generated in `dist/`.
+生成された本番用ファイルは `dist/` に出力されます。
 
-## Deployment
+## デプロイ
 
-The `Deploy to GitHub Pages` workflow builds the site and deploys `dist/` whenever changes are pushed to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+`Deploy to GitHub Pages` ワークフローにより、`main` ブランチへの変更を契機にサイトをビルドし、GitHub Pages へデプロイします。リポジトリの Settings で **Pages → Build and deployment → Source** を **GitHub Actions** に設定してください。
 
-## Roadmap
+## 画像・著作権について（重要）
 
-The first milestone is the public bilingual website. A secure administration area, database-backed content editing, and media uploads are planned as later phases. Never commit credentials, API keys, or private user data to this repository.
+本リポジトリおよび公開ウェブサイトに掲載されているネコのイラスト、ロゴ、写真、その他の画像・デザイン素材は、iwashi_pui または各権利者に権利が帰属する著作物です。
+
+**事前に権利者の明示的な許可を得ることなく、画像・イラスト等を保存、転載、再配布、加工、改変、二次利用、商用利用することを禁止します。**  
+また、画像への直リンクや、第三者のウェブサイト・アプリ・サービス等での無断利用も禁止します。
+
+閲覧のためにウェブサイト上で画像が表示されることは、利用・転載等の許諾を意味しません。利用を希望する場合は、事前に権利者へお問い合わせください。なお、第三者が権利を有するロゴ等については、それぞれの権利者の権利が優先します。
+
+本リポジトリが公開されている場合でも、掲載素材がパブリックドメインまたはオープンライセンスであることを意味しません。著作権法その他の適用法令で認められる場合を除き、無断利用を認めません。
+
+## セキュリティと取り扱い
+
+認証情報、秘密鍵、サービスロールキー、個人情報などの機密情報をソースコードへコミットしないでください。公開用の Supabase publishable key は、適切な Row Level Security（RLS）を前提に使用します。
+
+## ライセンス
+
+本リポジトリのソースコード、文章、画像、イラスト、ロゴ、デザイン等は、別途明記されたものを除き、すべて無断利用禁止です。明示的なオープンソースライセンスは付与していません。
