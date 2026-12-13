@@ -53,6 +53,7 @@ const canonical = `https://iwashi-pui.github.io${path}`;
     <title>{title}</title>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <div class="page-loader" role="status" aria-label={isJa ? 'ページを読み込んでいます' : 'Loading page'}>
       <div class="loader-brand">iwashi_pui<span>.</span></div>
       <div class="loader-spinner" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -131,6 +132,95 @@ const canonical = `https://iwashi-pui.github.io${path}`;
           revealAll();
           console.warn('Scroll reveal was disabled; all content remains visible.', error);
         }
+        // A single lightweight motion controller: scroll progress, pointer depth and tactile hover.
+        try {
+          const progress = document.querySelector<HTMLElement>('.scroll-progress > span');
+          let scrollQueued = false;
+          const updateProgress = () => {
+            scrollQueued = false;
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            if (progress) progress.style.transform = 'scaleX(' + ratio + ')';
+            root.style.setProperty('--scroll-progress', String(ratio));
+          };
+          const onScroll = () => {
+            if (!scrollQueued) {
+              scrollQueued = true;
+              window.requestAnimationFrame(updateProgress);
+            }
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', onScroll, { passive: true });
+          updateProgress();
+
+          const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+          const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          if (finePointer && !reducedMotion) {
+            let pointerQueued = false;
+            let pointerX = window.innerWidth / 2;
+            let pointerY = window.innerHeight / 2;
+            const updatePointer = () => {
+              pointerQueued = false;
+              root.style.setProperty('--pointer-x', pointerX + 'px');
+              root.style.setProperty('--pointer-y', pointerY + 'px');
+              const hero = document.querySelector<HTMLElement>('.hero-cinematic');
+              if (hero) {
+                const rect = hero.getBoundingClientRect();
+                const dx = (pointerX - (rect.left + rect.width / 2)) / Math.max(rect.width, 1);
+                const dy = (pointerY - (rect.top + rect.height / 2)) / Math.max(rect.height, 1);
+                hero.style.setProperty('--hero-parallax-x', (dx * 16).toFixed(2) + 'px');
+                hero.style.setProperty('--hero-parallax-y', (dy * 12).toFixed(2) + 'px');
+              }
+            };
+            window.addEventListener('pointermove', (event) => {
+              pointerX = event.clientX;
+              pointerY = event.clientY;
+              if (!pointerQueued) {
+                pointerQueued = true;
+                window.requestAnimationFrame(updatePointer);
+              }
+            }, { passive: true });
+
+            document.querySelectorAll<HTMLElement>('.card, .home-news-card').forEach((card) => {
+              card.addEventListener('pointermove', (event) => {
+                const rect = card.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width;
+                const y = (event.clientY - rect.top) / rect.height;
+                card.style.setProperty('--tilt-x', ((x - .5) * 4).toFixed(2) + 'deg');
+                card.style.setProperty('--tilt-y', ((.5 - y) * 4).toFixed(2) + 'deg');
+                card.style.setProperty('--shine-x', (x * 100).toFixed(1) + '%');
+                card.style.setProperty('--shine-y', (y * 100).toFixed(1) + '%');
+              }, { passive: true });
+              card.addEventListener('pointerleave', () => {
+                card.style.removeProperty('--tilt-x');
+                card.style.removeProperty('--tilt-y');
+              });
+            });
+
+            document.querySelectorAll<HTMLElement>('.button, .news-open, .text-link').forEach((control) => {
+              control.addEventListener('pointermove', (event) => {
+                const rect = control.getBoundingClientRect();
+                const dx = (event.clientX - (rect.left + rect.width / 2)) / rect.width;
+                const dy = (event.clientY - (rect.top + rect.height / 2)) / rect.height;
+                control.style.setProperty('--mag-x', (dx * 5).toFixed(2) + 'px');
+                control.style.setProperty('--mag-y', (dy * 5).toFixed(2) + 'px');
+              }, { passive: true });
+              control.addEventListener('pointerleave', () => {
+                control.style.removeProperty('--mag-x');
+                control.style.removeProperty('--mag-y');
+              });
+            });
+          }
+
+          // Subtle, deterministic reveal staggering; content remains readable without JS.
+          revealItems.forEach((item, index) => {
+            item.style.setProperty('--reveal-delay', (Math.min(index % 5, 4) * 75) + 'ms');
+          });
+        } catch (error) {
+          console.warn('Enhanced motion was partially disabled.', error);
+        }
+
         const loader = document.querySelector<HTMLElement>('.page-loader');
         const finishLoading = () => {
           root.classList.remove('is-loading');
