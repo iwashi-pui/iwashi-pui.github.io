@@ -133,7 +133,8 @@ const seoDescription = seoDescriptions[page];
       <h2>{content.heading}</h2>
       {page === 'about' && <img class="profile-cat" src="/images/Pui_cat.png" alt={ja ? 'iwashiのプロフィール画像：ネコのイラスト' : 'iwashi profile illustration: a cat'} />}
       {'body' in content && Array.isArray(content.body) && content.body.map(paragraph => <p>{paragraph}</p>)}
-      {'body' in content && typeof content.body === 'string' && <p>{content.body}</p>}
+      {page === 'announcements' && <div id="announcements-live-list" class="public-announcements" data-lang={lang}><p class="announcement-loading">{ja ? 'お知らせを読み込んでいます…' : 'Loading announcements…'}</p></div>}
+      {page !== 'announcements' && 'body' in content && typeof content.body === 'string' && <p>{content.body}</p>}
       {'tagline' in content && <p class="tagline">{content.tagline}</p>}
       {'sections' in content && <div class="activity-list">{content.sections.map(section => <article class="activity-item">
         {section.title.includes('Japan Nexus') && <img class="activity-logo mjx-logo" src="/images/MJX_logo.png" alt="MTR Japan Nexus logo" />}
@@ -152,4 +153,90 @@ const seoDescription = seoDescriptions[page];
       </article>)}</div>}
     </div>
   </section>
+
+  {page === 'announcements' && <script>
+    const root = document.getElementById('announcements-live-list');
+    if (root) {
+      const lang = root.dataset.lang === 'en' ? 'en' : 'ja';
+      const key = 'sb_publishable_4Vn7_XpadnIr_NzOWGSuFQ_xZEroYJt';
+      const url = 'https://gxgfeotfwhmulsooxjeq.supabase.co/rest/v1/announcements?select=id,title_ja,title_en,body_ja,body_en,pinned,published_at&status=eq.published&order=pinned.desc,published_at.desc';
+      const escapeText = (value) => String(value ?? '');
+      fetch(url, { headers: { apikey: key, Authorization: 'Bearer ' + key } })
+        .then(response => { if (!response.ok) throw new Error('Fetch failed'); return response.json(); })
+        .then(items => {
+          root.replaceChildren();
+          if (!items.length) {
+            const empty = document.createElement('p');
+            empty.className = 'announcement-loading';
+            empty.textContent = lang === 'ja' ? '現在、公開中のお知らせはありません。' : 'There are no announcements at the moment.';
+            root.append(empty); return;
+          }
+          for (const item of items) {
+            const article = document.createElement('article');
+            article.className = 'public-announcement';
+            const meta = document.createElement('div');
+            meta.className = 'public-announcement-meta';
+            const date = item.published_at ? new Date(item.published_at).toLocaleDateString(lang === 'ja' ? 'ja-JP' : 'en-US', {year:'numeric',month:'short',day:'numeric'}) : '';
+            meta.textContent = (item.pinned ? (lang === 'ja' ? '◆ 重要なお知らせ　' : '◆ PINNED　') : '') + date;
+            const title = document.createElement('h3');
+            title.textContent = escapeText(lang === 'ja' ? item.title_ja : (item.title_en || item.title_ja));
+            const body = document.createElement('p');
+            body.className = 'public-announcement-body';
+            body.textContent = escapeText(lang === 'ja' ? item.body_ja : (item.body_en || item.body_ja));
+            article.append(meta,title,body); root.append(article);
+          }
+        })
+        .catch(() => {
+          root.replaceChildren();
+          const error = document.createElement('p');
+          error.className = 'announcement-loading';
+          error.textContent = lang === 'ja' ? 'お知らせを読み込めませんでした。時間をおいて再度お試しください。' : 'Announcements could not be loaded. Please try again later.';
+          root.append(error);
+        });
+    }
+  </script>}
+
+
+  {page === 'announcements' && <script>
+    const root = document.getElementById('announcements-live-list');
+    if (root) {
+      const lang = root.dataset.lang === 'en' ? 'en' : 'ja';
+      const key = 'sb_publishable_4Vn7_XpadnIr_NzOWGSuFQ_xZEroYJt';
+      const url = 'https://gxgfeotfwhmulsooxjeq.supabase.co/rest/v1/announcements?select=id,title_ja,title_en,body_ja,body_en,pinned,published_at&status=eq.published&order=pinned.desc,published_at.desc';
+      const escapeText = (value) => String(value ?? '');
+      fetch(url, { headers: { apikey: key, Authorization: 'Bearer ' + key } })
+        .then(response => { if (!response.ok) throw new Error('Fetch failed'); return response.json(); })
+        .then(items => {
+          root.replaceChildren();
+          if (!items.length) {
+            const empty = document.createElement('p');
+            empty.className = 'announcement-loading';
+            empty.textContent = lang === 'ja' ? '現在、公開中のお知らせはありません。' : 'There are no announcements at the moment.';
+            root.append(empty); return;
+          }
+          for (const item of items) {
+            const article = document.createElement('article');
+            article.className = 'public-announcement';
+            const meta = document.createElement('div');
+            meta.className = 'public-announcement-meta';
+            const date = item.published_at ? new Date(item.published_at).toLocaleDateString(lang === 'ja' ? 'ja-JP' : 'en-US', {year:'numeric',month:'short',day:'numeric'}) : '';
+            meta.textContent = (item.pinned ? (lang === 'ja' ? '◆ 重要なお知らせ　' : '◆ PINNED　') : '') + date;
+            const title = document.createElement('h3');
+            title.textContent = escapeText(lang === 'ja' ? item.title_ja : (item.title_en || item.title_ja));
+            const body = document.createElement('p');
+            body.className = 'public-announcement-body';
+            body.textContent = escapeText(lang === 'ja' ? item.body_ja : (item.body_en || item.body_ja));
+            article.append(meta,title,body); root.append(article);
+          }
+        })
+        .catch(() => {
+          root.replaceChildren();
+          const error = document.createElement('p');
+          error.className = 'announcement-loading';
+          error.textContent = lang === 'ja' ? 'お知らせを読み込めませんでした。時間をおいて再度お試しください。' : 'Announcements could not be loaded. Please try again later.';
+          root.append(error);
+        });
+    }
+  </script>}
+
 </BaseLayout>
