@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+const { title = 'iwashi_pui Official Website', description = 'Connecting Ideas. Creating the Future.', lang = 'ja' } = Astro.props;
+const isJa = lang === 'ja';
+const nav = isJa ? [{href:'',label:'ホーム'},{href:'/about',label:'プロフィール'},{href:'/activities',label:'活動'},{href:'/projects',label:'プロジェクト'},{href:'/announcements',label:'お知らせ'}] : [{href:'',label:'HOME'},{href:'/about',label:'ABOUT'},{href:'/activities',label:'ACTIVITIES'},{href:'/projects',label:'PROJECTS'},{href:'/announcements',label:'NEWS'}];
+const path = Astro.url.pathname;
+const otherLang = isJa ? 'en' : 'ja';
+const pagePart = path.replace(/^\/(ja|en)/,'');
+const switchPath = '/' + otherLang + pagePart;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071526" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="site-header"><div class="wrap nav">
+      <a class="brand" href={'/' + lang + '/'}><span class="brand-mark">◈</span> iwashi_pui</a>
+      <nav class="nav-links" aria-label={isJa ? 'メインナビゲーション' : 'Main navigation'}>
+        {nav.map(item => <a href={'/' + lang + item.href + (item.href === '' ? '/' : '/')}>{item.label}</a>)}
+        <a class="lang" href={switchPath}>{isJa ? 'EN' : '日本語'}</a>
+      </nav>
+    </div></header>
+    <main><slot /></main>
+    <footer class="site-footer"><div class="wrap footer-row"><span>© {new Date().getFullYear()} iwashi_pui</span><span>Connecting Ideas. Creating the Future.</span></div></footer>
+  </body>
+</html>
