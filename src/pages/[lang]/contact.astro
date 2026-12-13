@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+export function getStaticPaths(){return [{params:{lang:'ja'}},{params:{lang:'en'}}];}
+const {lang}=Astro.params;
+const ja=lang==='ja';
+---
+<BaseLayout lang={lang} title={ja ? '連絡先 | iwashi_pui' : 'Contact | iwashi_pui'} description={ja ? 'iwashi_puiへの連絡先。Discord、Fluxerのアカウント情報を掲載しています。' : 'Contact information for iwashi_pui, including Discord and Fluxer.'}>
+  <section class="page-hero wrap">
+    <div class="eyebrow">{ja ? 'GET IN TOUCH' : 'GET IN TOUCH'} <span class="page-number">/ 08</span></div>
+    <h1 class="gradient">{ja ? '連絡先' : 'Contact'}</h1>
+    <p class="lead">{ja ? 'ご連絡は、以下のサービスからお願いします。' : 'You can reach me through the services below.'}</p>
+    <div class="page-cat-wrap" aria-hidden="true"><img class="page-cat" src="/images/pui_cat_apple.png" alt="" loading="lazy" decoding="async" /></div>
+  </section>
+  <section class="section wrap page-content">
+    <div class="content-panel reveal-on-scroll is-visible contact-panel">
+      <div class="panel-marker">◈ &nbsp; CONTACT INFORMATION</div>
+      <h2>{ja ? '連絡方法' : 'Ways to contact me'}</h2>
+      <p>{ja ? '現在利用している連絡先は次のとおりです。' : 'Here are the contact methods currently available.'}</p>
+      <div class="contact-list">
+        <article class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true">D</div>
+          <div class="contact-item-copy">
+            <span class="contact-service">DISCORD</span>
+            <h3>Discord</h3>
+            <p class="contact-handle">iwashi_pui</p>
+            <p class="contact-note">{ja ? '通常はこちらからご連絡ください。' : 'This is the recommended way to contact me.'}</p>
+          </div>
+        </article>
+        <article class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true">F</div>
+          <div class="contact-item-copy">
+            <span class="contact-service">FLUXER</span>
+            <h3>Fluxer</h3>
+            <p class="contact-handle">iwashi_pui#0728</p>
+            <p class="contact-note">{ja ? '連絡を確認しづらいため、返信に時間がかかる場合があります。' : 'I do not check Fluxer often, so replies may take some time.'}</p>
+          </div>
+        </article>
+        <article class="contact-item contact-item-pending">
+          <div class="contact-item-icon" aria-hidden="true">✉</div>
+          <div class="contact-item-copy">
+            <span class="contact-service">CONTACT FORM</span>
+            <h3>{ja ? 'お問い合わせフォーム' : 'Contact form'}</h3>
+            <p class="contact-pending">{ja ? '準備中' : 'Coming soon'}</p>
+            <p class="contact-note">{ja ? 'フォームは現在準備しています。' : 'A contact form is currently being prepared.'}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <style>
+    .contact-panel>p{color:var(--muted);line-height:1.85}
+    .contact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+    .contact-item{display:flex;gap:17px;align-items:flex-start;min-width:0;padding:23px;border:1px solid var(--line);border-radius:16px;background:var(--panel,rgba(255,255,255,.025));transition:border-color .25s,transform .25s,background .25s}
+    .contact-item:hover{border-color:var(--accent);transform:translateY(-3px)}
+    .contact-item-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:rgba(90,190,240,.12);color:var(--accent);font-size:1.1rem;font-weight:850}
+    .contact-item-copy{min-width:0}
+    .contact-service{font-size:.68rem;letter-spacing:.13em;font-weight:800;color:var(--accent)}
+    .contact-item h3{margin:5px 0 8px;font-size:1.15rem}
+    .contact-handle{margin:0;font-size:1.05rem;font-weight:750;overflow-wrap:anywhere}
+    .contact-note{margin:9px 0 0;color:var(--muted);font-size:.88rem;line-height:1.7}
+    .contact-pending{display:inline-block;margin:0;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.85rem;font-weight:700}
+    @media(max-width:680px){.contact-list{grid-template-columns:1fr}.contact-item{padding:19px}}
+    @media(prefers-reduced-motion:reduce){.contact-item{transition:none}.contact-item:hover{transform:none}}
+  </style>
+</BaseLayout>
