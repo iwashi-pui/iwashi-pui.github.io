@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return ['ja', 'en'].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const ja = lang === 'ja';
+const title = ja ? '歩み' : 'History';
+const description = ja
+  ? 'iwashi_puiの個人史と、MJaS・MTTS・MGSAでの活動の歩みを年表形式で紹介します。'
+  : 'A timeline of iwashi_pui’s personal journey and activities with MJaS, MTTS, and MGSA.';
+
+const groups = ja ? [
+  {
+    id: 'personal', number: '01', eyebrow: 'PERSONAL HISTORY', title: '個人の歴史',
+    intro: '機械への興味から、PC、そしてMTRとの出会いへ。',
+    events: [
+      { date: '2000年代', title: '誕生・機械との出会い', body: ['生まれる。小さなころから機械に興味を持ち、小学2年生のころには、先生からPCを使った舞台裏の担当を任される。'] },
+      { date: '2020年代', title: '初めてのPC', body: ['コロナ禍の真っ只中に初めてのPCを購入。PCに関する知識を少しずつ蓄えていく。'] },
+      { date: '2023年', title: 'MTRとの出会い', body: ['MTRと出会い、旧TTSに招待されて活動を見学する。しかし、当時のPCでは性能が足りず、参加を断念。', '旧TTSの現Oyama氏から「加山鉄道」の権利を譲り受ける。参加できない間も準備を進めるため、準備会社「加山仁所鉄道管理株式会社」を設立した。', '旧TTSはテスト公開で長くは続かず、加山鉄道も早期に活動を終えることとなった。それでも、以降MTRへの興味を持ち続ける。'] },
+      { date: '2025年', title: '新メインPCを自作', body: ['念願の高性能PCを自作。ようやくMTRに参加できる環境が整う。', 'MJaSに参加し、Builder試験を受験。初回は不合格となるが、翌月の再試験で「仮合格」となる。後になって、例外的な処置だったと知る。'] }
+    ]
+  },
+  {
+    id: 'mjas', number: '02', eyebrow: 'MJaS HISTORY', title: 'MJaSでの軌跡',
+    intro: 'Builderとして鉄道を建設する権利がない状況から、不動産事業を立ち上げ、組織を成長させた。',
+    events: [
+      { date: '2025年 12月14日', title: 'いわし不動産を設立', body: ['Builderランク制が導入された時期で、当時の私は鉄道建築を行う権利を持っていなかった。そこで、まずは別の分野で実績を残そうと考え、いわし不動産（iwashi Real Estate）を設立した。'] },
+      { date: '2025年 12月14日', title: 'GRAND FORITIA Chitose Funabashi 建設', body: ['Admin・Builder・Visitorの誰もが入居できる不動産を建設。MJaS初の事例と考えている（本人調べ）。その後、他社の事業にも影響を与えた。'] },
+      { date: '2025年 12月15日', title: '本社を構える', body: ['いわし不動産の本社を設置。'] },
+      { date: '2025年 12月16日', title: '桜建設鉄道株式会社と提携', body: ['MJaS内でも最古参に位置する会社の一つ、桜建設鉄道株式会社と提携を結ぶ。'] },
+      { date: '2025年 12月20日', title: '最初の社員を雇用', body: ['社員を雇用。当時のMJaSでは会社が社員を雇用する例は少なく、注目を集めた。'] },
+      { date: '2025年 12月26日', title: '社員を追加雇用', body: ['事業拡大に向け、社員を追加で雇用。'] },
+      { date: '2026年 1月28日', title: '従業員4人体制へ', body: ['さらに社員を雇用し、従業員数は4人に。本人調べでは、MJaS内で最も多い社員数を抱える会社へと成長した。'] },
+      { date: '2026年 9月27日', title: 'MJaS閉鎖に伴い廃業', body: ['MJaSの閉鎖に伴い、いわし不動産は廃業。最後までMJaSに鉄道路線を敷くことは叶わなかった。'] }
+    ]
+  },
+  {
+    id: 'mtts', number: '03', eyebrow: 'MTTS HISTORY', title: 'MTTSでの軌跡',
+    intro: '初めてのサーバー運営。そして、長年温めてきた加山鉄道の復活。',
+    events: [
+      { date: '2025年 12月', title: 'MTTSを設立', body: ['MJaSの運営に疑念を抱いた私と、当時のOyama氏が、MJaS以外のコミュニティを目指して設立。初めてMinecraftサーバーとDiscordサーバーの運営を担うことになった。'] },
+      { date: '2026年 1月1日', title: '加山鉄道、復活', body: ['かつて参加できなかった加山鉄道を設立。参加できなかった時代から準備を重ねてきた構想を、ついに形にした。'] },
+      { date: '2026年 1月18日', title: '加山鉄道、運転開始', body: ['鯖心～西鯖心間で運転を開始。鯖心駅はMTTS最大の面積を誇る駅となった。'] },
+      { date: '2026年 3月16日', title: 'サーバー運営を移行', body: ['私のPC故障によりMinecraftサーバーの運営をOyama氏へ移行。活動休止を余儀なくされた。'] },
+      { date: '2026年 4月9日', title: 'サーバー管理体制の変更', body: ['Oyama氏のサーバーに問題が発生し、MJaSのwarudora氏がサーバー管理者となる。'] },
+      { date: '2026年 4月21日', title: 'warudora氏がAdminに就任', body: ['warudora氏がMTTS Adminに就任。以降、システム開発が活発化した。'] },
+      { date: '2026年 6月1日', title: '加山鉄道、車庫まで延伸', body: ['西鯖心～鯖心車庫間を延伸。本格的な車庫を用いて運用する、MTTS唯一の鉄道会社となった。'] },
+      { date: '2026年 6月14日', title: 'Kayama Vision サービス開始', body: ['休止していたKayama Visionのサービスをようやく開始。動作の軽さが評判となった。'] },
+      { date: '2026年 6月30日', title: '境京まで延伸・加山帝国を設立', body: ['西鯖心～境京間を延伸し、3駅が誕生。境京から先の区間を「加山帝国」とし、新たな自治体を設立した。'] },
+      { date: '2026年 7月28日', title: '高性能PIDSを導入', body: ['現Oyama氏に開発を依頼し、高性能なPIDSが完成。加山鉄道の設備を大きく進化させた。'] },
+      { date: '2026年 8月30日', title: 'PIDSを更新', body: ['現Oyama氏製作の新たな筐体モデルを追加し、PIDSを更新した。'] },
+      { date: '2026年 9月27日', title: 'MJXへの統合・加山鉄道廃業', body: ['サーバーの確保が困難だったこと、経済的な理由から、MJaS・JNCとの合併に合意。MTTSはMJXへと生まれ変わり、同日、加山鉄道も廃業となった。'] }
+    ]
+  },
+  {
+    id: 'mgsa', number: '04', eyebrow: 'MGSA HISTORY', title: 'MGSAの軌跡',
+    intro: 'サーバーの垣根を越え、運営者同士が支え合う仕組みを。',
+    events: [
+      { date: '2026年 3月', title: '連合構想が始動', body: ['MTTS内で、サーバー間の連携を強め、各サーバー管理者の負担を減らすための議論が始まる。'] },
+      { date: '2026年 3月27日', title: '連合設立の準備を開始', body: ['「MTR Server Union」の名称で準備を開始。計画中に「MTR Global Server Alliance」へ改称し、ロゴを策定。同日、知り合いのサーバー管理者へ声をかけ、加盟サーバーを募った。最初期は6サーバーでスタートした。'] },
+      { date: '2026年 4月18日', title: 'MCP制度を開始', body: ['共通Builder試験「MGSA Common Passport制度（MCP）」を開始。MTR界隈で広く利用される試験方式へと発展し、受験者は約10名にのぼる。'] },
+      { date: '現在', title: '10サーバーを超える連合へ', body: ['加盟サーバーは10を超える。月1回の定期代表会合を継続し、荒らしの脅威や運営ノウハウを共有。サーバー運営者間の争いの仲裁にも取り組んでいる。'] }
+    ]
+  }
+] : [
+  {
+    id: 'personal', number: '01', eyebrow: 'PERSONAL HISTORY', title: 'Personal history',
+    intro: 'From an early fascination with machines to PCs and the discovery of MTR.',
+    events: [
+      { date: '2000s', title: 'Born with an interest in machines', body: ['Born in the 2000s. I was interested in machines from an early age. In second grade, a teacher entrusted me with backstage work using a PC.'] },
+      { date: '2020s', title: 'My first PC', body: ['I bought my first PC during the COVID-19 pandemic and gradually built up my knowledge of computers.'] },
+      { date: '2023', title: 'Discovering MTR', body: ['I discovered MTR and was invited to the former TTS to observe its activities. However, my PC was not powerful enough to participate.', 'I received the rights to “Kayama Railway” from Oyama, who is now associated with the former TTS. To prepare for a future opportunity, I established a preparatory company, Kayama Railway Management Co., Ltd. (加山仁所鉄道管理株式会社).', 'The former TTS was a test release and did not last long, so Kayama Railway soon came to an end. My interest in MTR continued.'] },
+      { date: '2025', title: 'Building a new main PC', body: ['I built the high-performance PC I had long wanted, finally making it possible to participate in MTR.', 'I joined MJaS and took the Builder exam. I failed on my first attempt, then received a “provisional pass” on the retest the following month. I later learned that this had been an exceptional arrangement.'] }
+    ]
+  },
+  {
+    id: 'mjas', number: '02', eyebrow: 'MJaS HISTORY', title: 'My time at MJaS',
+    intro: 'Unable to build railways as a Builder, I started a real-estate business and grew it into a team.',
+    events: [
+      { date: 'Dec 14, 2025', title: 'Founded iwashi Real Estate', body: ['MJaS had just introduced its Builder rank system, and I did not have permission to build railways. To establish a track record in another field, I founded iwashi Real Estate.'] },
+      { date: 'Dec 14, 2025', title: 'Built GRAND FORITIA Chitose Funabashi', body: ['Built a property open to Admins, Builders, and Visitors alike. To my knowledge, it was the first of its kind in MJaS. It went on to influence other companies.'] },
+      { date: 'Dec 15, 2025', title: 'Established the head office', body: ['Set up the headquarters of iwashi Real Estate.'] },
+      { date: 'Dec 16, 2025', title: 'Partnered with Sakura Construction Railway Co., Ltd.', body: ['Formed a partnership with Sakura Construction Railway, one of the oldest companies in MJaS.'] },
+      { date: 'Dec 20, 2025', title: 'Hired the first employee', body: ['Hired an employee at a time when company hiring was uncommon in MJaS, attracting attention.'] },
+      { date: 'Dec 26, 2025', title: 'Expanded the team', body: ['Hired another employee as the business expanded.'] },
+      { date: 'Jan 28, 2026', title: 'Grew to a team of four', body: ['After another hire, the company had four employees. To my knowledge, it had the largest workforce among MJaS companies.'] },
+      { date: 'Sep 27, 2026', title: 'Closed following the end of MJaS', body: ['iwashi Real Estate closed when MJaS shut down. I never had the opportunity to build a railway line in MJaS.'] }
+    ]
+  },
+  {
+    id: 'mtts', number: '03', eyebrow: 'MTTS HISTORY', title: 'My time at MTTS',
+    intro: 'My first experience running servers—and the revival of Kayama Railway.',
+    events: [
+      { date: 'Dec 2025', title: 'Founded MTTS', body: ['Together with Oyama, now associated with MTTS, I founded a community outside MJaS after developing concerns about MJaS operations. This was my first time operating both a Minecraft server and a Discord server.'] },
+      { date: 'Jan 1, 2026', title: 'Kayama Railway returns', body: ['I officially established Kayama Railway. After years of preparing while unable to participate, I finally brought the project to life.'] },
+      { date: 'Jan 18, 2026', title: 'Railway operations begin', body: ['Operations began between Sabashin and Nishi-Sabashin. Sabashin Station became the largest station in MTTS by area.'] },
+      { date: 'Mar 16, 2026', title: 'Server operation transferred', body: ['After my PC broke, operation of the Minecraft server was transferred to Oyama. Activities had to be suspended.'] },
+      { date: 'Apr 9, 2026', title: 'A change in server management', body: ['Following problems with Oyama’s server, warudora of MJaS became the server administrator.'] },
+      { date: 'Apr 21, 2026', title: 'warudora appointed MTTS Admin', body: ['warudora became an MTTS Admin. System development became more active from this point onward.'] },
+      { date: 'Jun 1, 2026', title: 'Kayama Railway extended to its depot', body: ['The line was extended from Nishi-Sabashin to Sabashin Depot. It became the only railway company in MTTS operating with a full-scale depot.'] },
+      { date: 'Jun 14, 2026', title: 'Kayama Vision launched', body: ['After a long suspension, Kayama Vision finally launched. Its lightweight performance received positive feedback.'] },
+      { date: 'Jun 30, 2026', title: 'Extension to Sakai-kyo and founding of Kayama Empire', body: ['The line was extended from Nishi-Sabashin to Sakai-kyo, adding three stations. The area beyond Sakai-kyo was designated the “Kayama Empire,” establishing a new municipality.'] },
+      { date: 'Jul 28, 2026', title: 'Introduced a high-performance PIDS', body: ['Commissioned Oyama, now associated with MTTS, to create a high-performance Passenger Information Display System (PIDS).'] },
+      { date: 'Aug 30, 2026', title: 'PIDS updated', body: ['Updated the PIDS with an additional enclosure model created by Oyama.'] },
+      { date: 'Sep 27, 2026', title: 'Merged into MJX; Kayama Railway closed', body: ['Due to difficulties securing a server and financial constraints, MTTS agreed to merge with MJaS and JNC, becoming MJX. Kayama Railway closed on the same day.'] }
+    ]
+  },
+  {
+    id: 'mgsa', number: '04', eyebrow: 'MGSA HISTORY', title: 'The story of MGSA',
+    intro: 'Building a framework for server operators to support one another across communities.',
+    events: [
+      { date: 'Mar 2026', title: 'The alliance concept takes shape', body: ['Discussions began within MTTS about strengthening cooperation between servers and reducing the workload on individual administrators.'] },
+      { date: 'Mar 27, 2026', title: 'Alliance preparations begin', body: ['Preparations started under the name “MTR Server Union.” During planning, the name was changed to “MTR Global Server Alliance,” and a logo was created. Server administrators were invited to join; the alliance began with six servers.'] },
+      { date: 'Apr 18, 2026', title: 'MCP launched', body: ['The shared Builder examination, “MGSA Common Passport (MCP),” was launched. It developed into a widely used examination format in the MTR community, with around ten examinees to date.'] },
+      { date: 'Present', title: 'An alliance of more than ten servers', body: ['MGSA now has more than ten member servers. Monthly representatives’ meetings continue, sharing information about griefing threats and operational know-how, while also mediating disputes between server operators.'] }
+    ]
+  }
+];
+
+const pcSpecs = [
+  ['CPU', 'AMD Ryzen 7 9800X3D'],
+  ['GPU', 'ASRock Radeon RX 7900 XTX Phantom Gaming 24GB OC'],
+  ['Memory', '64GB DDR5-5600 (32GB × 2)'],
+  ['Motherboard', 'ASUS TUF GAMING X870E-PLUS WIFI7'],
+  ['SSD', 'Western Digital 2TB NVMe SSD (WDS200T4X0E-EC)'],
+  ['HDD', 'Western Digital 8TB HDD (WD80EAAZ-AJP)'],
+  ['Power supply', 'Antec NeoECO Gold NE1000G M ATX 3.0 / 1000W'],
+  ['Case', 'Sharkoon SHA-VS7-VBK'],
+  ['CPU cooler', 'Scythe FUMA 3'],
+  ['Additional fans', 'Noctua NF-A12x25 / Noctua NF-A12x25 × 2 and Wonder Snail 2400 PWM'],
+  ['Optical drive', 'ASUS DRW-24D5MT'],
+  ['Card reader', 'PF-CR01A'],
+  ['Thermal compound', 'ARCTIC MX-4'],
+  ['OS', 'Windows 11 Pro']
+];
+---
+
+<BaseLayout lang={lang} title={`${title} | iwashi_pui`} description={description}>
+  <section class="page-hero wrap history-hero">
+    <div class="eyebrow">{ja ? 'THE JOURNEY SO FAR' : 'THE JOURNEY SO FAR'} <span class="page-number">/ 05</span></div>
+    <h1 class="gradient">{title}</h1>
+    <p class="lead">{ja ? '歩んできた道、築いてきたもの。' : 'The road I have travelled, and what I have built.'}</p>
+    <div class="page-cat-wrap" aria-hidden="true"><img class="page-cat" src="/images/pui_cat_umi.png" alt="" /></div>
+  </section>
+
+  <section class="section wrap history-intro">
+    <p>{ja ? 'ここには、個人としての経験と、関わってきたコミュニティ・組織の歴史を記録しています。' : 'This page records my personal experiences and the history of the communities and organizations I have been part of.'}</p>
+    <nav class="history-index" aria-label={ja ? '年表の目次' : 'Timeline contents'}>
+      {groups.map((group) => <a href={`#${group.id}`}><span>{group.number}</span>{group.title}</a>)}
+      <a href="#pc-specs"><span>PC</span>{ja ? '自作PCの構成' : 'My PC specifications'}</a>
+    </nav>
+  </section>
+
+  {groups.map((group) => <section class="section wrap history-section" id={group.id}>
+    <div class="history-section-head">
+      <div class="eyebrow">{group.eyebrow} <span class="page-number">/ {group.number}</span></div>
+      <h2>{group.title}</h2>
+      <p>{group.intro}</p>
+    </div>
+    <div class="history-timeline">
+      {group.events.map((event, index) => <article class="history-event">
+        <div class="history-event-marker" aria-hidden="true"><span></span></div>
+        <div class="history-event-card">
+          <div class="history-event-date">{event.date}</div>
+          <h3>{event.title}</h3>
+          {event.body.map(paragraph => <p>{paragraph}</p>)}
+        </div>
+      </article>)}
+    </div>
+  </section>)}
+
+  <section class="section wrap history-section" id="pc-specs">
+    <div class="history-section-head">
+      <div class="eyebrow">THE MACHINE THAT MADE IT POSSIBLE</div>
+      <h2>{ja ? '自作メインPC' : 'My custom-built PC'}</h2>
+      <p>{ja ? '2025年に自作した、念願のメインPC。MTRへの参加を可能にした一台であり、現在もさまざまな制作・開発を支えています。もちろん、自慢の構成です。' : 'The high-performance PC I had long wanted, built in 2025. It made participating in MTR possible and continues to support my creative and technical work.'}</p>
+    </div>
+    <div class="pc-specs-card">
+      <div class="pc-specs-top">
+        <span class="eyebrow">{ja ? 'CUSTOM BUILD' : 'CUSTOM BUILD'}</span>
+        <strong>9800X3D <i>×</i> RX 7900 XTX</strong>
+        <span class="pc-specs-sub">64GB DDR5 · 2TB NVMe + 8TB HDD · 1000W</span>
+      </div>
+      <dl class="pc-specs-list">
+        {pcSpecs.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section wrap history-closing">
+    <div class="history-closing-inner">
+      <span class="eyebrow">{ja ? 'TO BE CONTINUED' : 'TO BE CONTINUED'}</span>
+      <h2>{ja ? 'これまでの経験を、次の挑戦へ。' : 'Every experience leads to the next challenge.'}</h2>
+      <p>{ja ? 'うまくいったことも、思いどおりにならなかったことも、今の自分を形づくる大切な経験です。これからも興味と可能性を追求し、新しいことに挑戦していきます。' : 'Successes and setbacks alike have shaped who I am today. I will keep following my curiosity, exploring new possibilities, and taking on new challenges.'}</p>
+    </div>
+  </section>
+
+  <style>
+    .history-intro { padding-top: 0; }
+    .history-intro > p { max-width: 760px; color: var(--muted); line-height: 1.9; }
+    .history-index { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .history-index a { display: inline-flex; align-items: center; gap: 9px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); text-decoration: none; font-size: .86rem; background: var(--panel); transition: border-color .25s, transform .25s, background .25s; }
+    .history-index a:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .history-index a span { color: var(--accent); font-size: .7rem; font-weight: 850; letter-spacing: .08em; }
+    .history-section { scroll-margin-top: 100px; }
+    .history-section-head { max-width: 780px; margin-bottom: 30px; }
+    .history-section-head h2 { margin: 9px 0 10px; font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.035em; }
+    .history-section-head > p { color: var(--muted); line-height: 1.85; margin: 0; }
+    .history-timeline { position: relative; max-width: 900px; margin-left: 8px; padding-left: 30px; }
+    .history-timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 12px; width: 1px; background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 12%, transparent)); }
+    .history-event { position: relative; padding: 0 0 20px; }
+    .history-event-marker { position: absolute; left: -30px; top: 27px; width: 15px; height: 15px; display: grid; place-items: center; border: 1px solid var(--accent); border-radius: 50%; background: var(--bg, #071526); box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 25%, transparent); }
+    .history-event-marker span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .history-event-card { padding: clamp(18px, 3vw, 25px); border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, var(--panel), color-mix(in srgb, var(--panel) 88%, var(--accent) 12%)); box-shadow: 0 12px 32px #00000012; transition: border-color .25s, transform .3s, box-shadow .3s; }
+    .history-event-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); transform: translateX(4px); box-shadow: 0 16px 38px #0000001c; }
+    .history-event-date { color: var(--accent); font-size: .76rem; font-weight: 850; letter-spacing: .08em; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+    .history-event-card h3 { margin: 0 0 12px; font-size: 1.13rem; }
+    .history-event-card p { margin: 8px 0 0; color: var(--muted); line-height: 1.85; white-space: pre-line; }
+    .pc-specs-card { max-width: 900px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 22px; background: var(--panel); box-shadow: 0 20px 55px #00000020; }
+    .pc-specs-top { display: grid; gap: 9px; padding: clamp(22px, 4vw, 34px); background: radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 58%), linear-gradient(135deg, color-mix(in srgb, var(--panel) 75%, var(--accent) 10%), var(--panel)); border-bottom: 1px solid var(--line); }
+    .pc-specs-top strong { font-size: clamp(1.6rem, 5vw, 2.7rem); letter-spacing: -.045em; }
+    .pc-specs-top strong i { color: var(--accent); font-style: normal; font-weight: 400; }
+    .pc-specs-sub { color: var(--muted); font-size: .85rem; letter-spacing: .04em; }
+    .pc-specs-list { margin: 0; padding: 8px clamp(20px, 4vw, 34px) 20px; }
+    .pc-specs-list > div { display: grid; grid-template-columns: minmax(120px, .34fr) 1fr; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .pc-specs-list > div:last-child { border-bottom: 0; }
+    .pc-specs-list dt { color: var(--muted); font-size: .84rem; font-weight: 750; }
+    .pc-specs-list dd { margin: 0; color: var(--text); font-size: .9rem; overflow-wrap: anywhere; }
+    .history-closing { padding-bottom: clamp(70px, 9vw, 120px); }
+    .history-closing-inner { max-width: 900px; padding: clamp(28px, 5vw, 48px); border: 1px solid var(--line); border-radius: 24px; background: radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 60%), var(--panel); }
+    .history-closing h2 { margin: 12px 0; font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
+    .history-closing p { max-width: 700px; color: var(--muted); line-height: 1.9; margin-bottom: 0; }
+    @media (max-width: 600px) {
+      .history-index { gap: 8px; }
+      .history-index a { padding: 9px 12px; font-size: .78rem; }
+      .history-timeline { padding-left: 24px; margin-left: 5px; }
+      .history-event-marker { left: -24px; }
+      .history-timeline::before { left: 6px; }
+      .pc-specs-list > div { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .history-index a, .history-event-card { transition: none; }
+      .history-event-card:hover, .history-index a:hover { transform: none; }
+    }
+  </style>
+</BaseLayout>
