@@ -195,7 +195,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   const list = document.querySelector<HTMLElement>('#announcement-list')!;
   const message = document.querySelector<HTMLElement>('#form-message')!;
   const dialog = document.querySelector<HTMLDialogElement>('#preview-dialog')!;
-  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const $ = <T extends HTMLElement>(id: string, _type?: { new (...args: any[]): T }) => document.getElementById(id) as T;
   let items: Announcement[] = [];
 
   const readStorage = (): Announcement[] => {
