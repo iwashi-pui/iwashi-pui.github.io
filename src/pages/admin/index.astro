@@ -97,6 +97,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <p>保存したお知らせは日本語・英語の公開ページへ配信されます。予約公開は指定日時に自動で切り替わります。</p>
     </section>
     </div>
+    </div>
   </section>
 
   <dialog id="preview-dialog" class="preview-dialog">
@@ -178,11 +179,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 </style>
 
 <script>
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
+import { createClient } from '@supabase/supabase-js';
 const supabase=createClient('https://gxgfeotfwhmulsooxjeq.supabase.co','sb_publishable_4Vn7_XpadnIr_NzOWGSuFQ_xZEroYJt');
 type Status='draft'|'published'|'scheduled';
 type Item={id:string;titleJa:string;titleEn:string;bodyJa:string;bodyEn:string;status:Status;publishDate:string;pinned:boolean;updatedAt:string};
-const $=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
+const $=<T extends HTMLElement = HTMLElement>(id:string)=>document.getElementById(id) as T;
 const field=<T extends HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>(id:string)=>$(id) as T;
 const form=$<HTMLFormElement>('announcement-form'),list=$<HTMLElement>('announcement-list'),msg=$<HTMLElement>('form-message'),dialog=$<HTMLDialogElement>('preview-dialog');
 let items:Item[]=[],user:any=null;
