@@ -170,3 +170,83 @@ body:before{animation:ambient-drift 18s ease-in-out infinite alternate}
 @media(max-width:900px){.hero-cat-wrap{right:2%;bottom:8%;width:min(42vw,390px);opacity:.88}.hero-slogan{max-width:72%}}
 @media(max-width:600px){.brand-cat{width:30px;height:30px}.hero-cat-wrap{right:4%;bottom:8%;width:min(58vw,280px);opacity:.7}.hero-slogan{max-width:100%}.link-item{grid-template-columns:82px 1fr;column-gap:15px}.link-logo{width:82px;height:72px}.activity-logo{width:min(100%,180px)}}
 @media(prefers-reduced-motion:reduce){.hero-cat-wrap,.hero-cat{animation:none!important}}
+
+
+/* Image presentation refinement: preserve original colors and backgrounds */
+.brand-cat,
+.hero-cat,
+.profile-cat,
+.activity-logo,
+.link-logo{
+  mix-blend-mode:normal!important;
+  filter:none;
+}
+.brand-cat{
+  width:46px;
+  height:38px;
+  object-fit:contain;
+  border-radius:0;
+  background:#fff;
+  padding:2px 5px;
+}
+.hero-cat-wrap{
+  right:2%;
+  bottom:5%;
+  width:min(56vw,690px);
+  opacity:1;
+}
+.hero-cat{
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 20px 42px #0008);
+}
+.hero-cinematic .hero-content{
+  max-width:min(62%,780px);
+  margin-left:max(0px,calc((100vw - var(--max))/2));
+  margin-right:auto;
+}
+.profile-cat{
+  width:min(100%,620px);
+  max-height:520px;
+  object-fit:contain;
+  object-position:center;
+  border-radius:14px;
+  background:#fff;
+  padding:8px;
+}
+.activity-logo{
+  width:min(100%,240px);
+  height:142px;
+  object-fit:contain;
+  object-position:left center;
+  background:#fff;
+  padding:10px 14px;
+  border-radius:12px;
+}
+.link-logo{
+  width:112px;
+  height:96px;
+  object-fit:contain;
+  object-position:center;
+  background:#fff;
+  padding:7px;
+  border-radius:12px;
+}
+@media(max-width:900px){
+  .hero-cinematic .hero-content{max-width:72%;margin-left:0}
+  .hero-cat-wrap{right:0;bottom:7%;width:min(55vw,520px);opacity:1}
+}
+@media(max-width:600px){
+  .brand-cat{width:38px;height:32px}
+  .hero-cinematic .hero-content{max-width:100%;margin-inline:auto}
+  .hero-cat-wrap{right:1%;bottom:7%;width:min(72vw,360px);opacity:.92}
+  .hero-slogan{max-width:100%;text-shadow:0 2px 18px #07152699}
+  .activity-logo{width:min(100%,210px);height:126px}
+  .link-logo{width:82px;height:76px}
+}
+:root[data-theme="light"] .brand-cat,
+:root[data-theme="light"] .hero-cat,
+:root[data-theme="light"] .profile-cat,
+:root[data-theme="light"] .activity-logo,
+:root[data-theme="light"] .link-logo{mix-blend-mode:normal!important}
