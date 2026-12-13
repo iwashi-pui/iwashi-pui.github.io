@@ -12,11 +12,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <a class="admin-back" href="/ja/">← 公開サイトへ戻る</a>
     </header>
 
-    <aside class="prototype-notice" role="status">
-      <strong>試作版・ローカル保存モード</strong>
-      <p>現在はこのブラウザ内にのみ保存されます。ログイン認証・サーバー保存・公開サイトへの反映はまだ接続されていません。ここで作成した内容は、JSONで書き出して保管できます。</p>
-    </aside>
+    <section id="login-panel" class="admin-card login-card"><h2>管理者ログイン</h2><p class="login-description">登録済みの管理者アカウントでログインしてください。</p><form id="login-form"><div class="field"><label for="login-email">メールアドレス</label><input id="login-email" type="email" autocomplete="username" required /></div><div class="field"><label for="login-password">パスワード</label><input id="login-password" type="password" autocomplete="current-password" required /></div><button class="primary-button" type="submit" id="login-button">ログイン</button><p id="login-message" class="form-message" aria-live="polite"></p></form></section><div id="admin-session" class="session-bar" hidden><span id="session-email"></span><button class="secondary-button" id="logout-button" type="button">ログアウト</button></div>
 
+    <div id="admin-workspace" hidden>
     <section class="admin-stats" aria-label="お知らせの件数">
       <article><span>ALL ITEMS</span><strong id="stat-all">0</strong><small>登録件数</small></article>
       <article><span>PUBLISHED</span><strong id="stat-published">0</strong><small>公開予定・公開済み</small></article>
@@ -52,8 +50,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               <label for="status">ステータス</label>
               <select id="status">
                 <option value="draft">下書き</option>
-                <option value="published">公開済み（ローカル表示上）</option>
-                <option value="scheduled">公開予約（ローカル表示上）</option>
+                <option value="published">即時公開</option>
+                <option value="scheduled">予約公開</option>
               </select>
             </div>
             <div class="field">
@@ -87,11 +85,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <div id="announcement-list" class="announcement-list" aria-live="polite">
           <div class="empty-state"><span>◈</span><strong>まだお知らせがありません</strong><p>左のフォームから最初のお知らせを作成できます。</p></div>
         </div>
-        <div class="data-actions">
-          <button type="button" class="secondary-button" id="export-button">JSONを書き出す</button>
-          <label class="import-button">JSONを読み込む<input type="file" id="import-file" accept="application/json,.json" /></label>
-        </div>
-        <p class="storage-note">保存先：このブラウザの localStorage</p>
+        <p class="storage-note">保存先：Supabase Database（サーバー保存）</p>
       </section>
     </div>
 
@@ -100,8 +94,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <div><p class="admin-eyebrow">PUBLISH CHECK</p><h2>公開前チェック</h2></div>
         <span class="editor-mark">03</span>
       </div>
-      <p>この試作版では公開サイトへは反映されません。実運用時には、認証済みAPIとデータベースを接続し、ここで管理した内容を日本語・英語の公開ページへ配信します。</p>
+      <p>保存したお知らせは日本語・英語の公開ページへ配信されます。予約公開は指定日時に自動で切り替わります。</p>
     </section>
+    </div>
   </section>
 
   <dialog id="preview-dialog" class="preview-dialog">
@@ -121,9 +116,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .admin-heading h1 span{display:inline-block;vertical-align:middle;padding:5px 9px;border:1px solid var(--line);border-radius:7px;color:var(--accent);font-size:.7rem;letter-spacing:.12em}
   .admin-lead{color:var(--muted);margin:12px 0 0}
   .admin-back{color:var(--accent);text-decoration:none;font-size:.88rem;font-weight:700;padding:11px 15px;border:1px solid var(--line);border-radius:10px}
-  .prototype-notice{padding:19px 22px;border:1px solid rgba(230,166,75,.4);border-left:4px solid #d99b42;border-radius:13px;background:rgba(217,155,66,.08);margin-bottom:22px}
-  .prototype-notice strong{display:block;color:#e5ad5d;margin-bottom:6px}
-  .prototype-notice p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.8}
+  .login-card{max-width:520px;margin:28px auto}.login-description{color:var(--muted)}.session-bar{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-bottom:18px;color:var(--muted)}.session-bar[hidden],#admin-workspace[hidden],#login-panel[hidden]{display:none}
   .admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
   .admin-stats article,.admin-card{border:1px solid var(--line);border-radius:17px;background:var(--panel,rgba(255,255,255,.035));box-shadow:0 12px 40px rgba(0,0,0,.08)}
   .admin-stats article{padding:17px 20px;display:grid;gap:5px}
@@ -185,164 +178,27 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 </style>
 
 <script>
-  type Status = 'draft' | 'published' | 'scheduled';
-  type Announcement = {
-    id: string; titleJa: string; titleEn: string; bodyJa: string; bodyEn: string;
-    status: Status; publishDate: string; pinned: boolean; updatedAt: string;
-  };
-  const STORAGE_KEY = 'iwashi-admin-announcements-v1';
-  const form = document.querySelector<HTMLFormElement>('#announcement-form')!;
-  const list = document.querySelector<HTMLElement>('#announcement-list')!;
-  const message = document.querySelector<HTMLElement>('#form-message')!;
-  const dialog = document.querySelector<HTMLDialogElement>('#preview-dialog')!;
-  const $ = <T extends HTMLElement>(id: string, _type?: { new (...args: any[]): T }) => document.getElementById(id) as T;
-  let items: Announcement[] = [];
-
-  const readStorage = (): Announcement[] => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return [];
-      const parsed: unknown = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return [];
-      return parsed.filter((item): item is Announcement =>
-        item && typeof item.id === 'string' && typeof item.titleJa === 'string' &&
-        typeof item.bodyJa === 'string' && ['draft','published','scheduled'].includes(item.status)
-      );
-    } catch { return []; }
-  };
-  const saveStorage = () => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-      message.textContent = 'ブラウザ内に保存しました。公開サイトには反映されていません。';
-      render();
-    } catch {
-      message.textContent = '保存できませんでした。ブラウザのストレージ容量・設定を確認してください。';
-    }
-  };
-  const field = <T extends HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(id: string) => $(id) as T;
-  const resetForm = () => {
-    form.reset();
-    $('item-id', HTMLInputElement).value = '';
-    $('editor-heading', HTMLElement).textContent = 'お知らせを作成';
-    $('save-button', HTMLButtonElement).textContent = '保存する';
-    message.textContent = '';
-  };
-  const escapeHtml = (value: string) => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
-  const statusLabel = (status: Status) => status === 'published' ? '公開済み（ローカル）' : status === 'scheduled' ? '公開予約（ローカル）' : '下書き';
-
-  const render = () => {
-    $('stat-all', HTMLElement).textContent = String(items.length);
-    $('stat-published', HTMLElement).textContent = String(items.filter(item => item.status !== 'draft').length);
-    $('stat-draft', HTMLElement).textContent = String(items.filter(item => item.status === 'draft').length);
-    const query = field<HTMLInputElement>('search').value.trim().toLowerCase();
-    const filter = field<HTMLSelectElement>('filter').value;
-    const filtered = [...items].filter(item => (filter === 'all' || item.status === filter) &&
-      [item.titleJa,item.titleEn,item.bodyJa,item.bodyEn].join(' ').toLowerCase().includes(query))
-      .sort((a,b) => Number(b.pinned)-Number(a.pinned) || b.updatedAt.localeCompare(a.updatedAt));
-    if (!filtered.length) {
-      list.innerHTML = '<div class="empty-state"><span>◈</span><strong>該当するお知らせがありません</strong><p>検索条件を変更するか、新しいお知らせを作成してください。</p></div>';
-      return;
-    }
-    list.innerHTML = filtered.map(item => `
-      <article class="announcement-row" data-id="${escapeHtml(item.id)}">
-        <div class="row-top"><span class="status-pill ${item.status}">${statusLabel(item.status)}</span>${item.pinned ? '<span class="pin-label">◆ PINNED</span>' : ''}</div>
-        <h3>${escapeHtml(item.titleJa)}</h3>
-        <p>${escapeHtml(item.bodyJa.slice(0,150))}${item.bodyJa.length>150?'…':''}</p>
-        <div class="row-meta">更新：${new Date(item.updatedAt).toLocaleString('ja-JP')}</div>
-        <div class="row-actions">
-          <button type="button" data-action="preview">プレビュー</button>
-          <button type="button" data-action="edit">編集</button>
-          <button type="button" data-action="delete">削除</button>
-        </div>
-      </article>`).join('');
-  };
-
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const id = field<HTMLInputElement>('item-id').value;
-    const existing = items.find(item => item.id === id);
-    const item: Announcement = {
-      id: id || (crypto.randomUUID?.() ?? String(Date.now())),
-      titleJa: field<HTMLInputElement>('title-ja').value.trim(),
-      titleEn: field<HTMLInputElement>('title-en').value.trim(),
-      bodyJa: field<HTMLTextAreaElement>('body-ja').value.trim(),
-      bodyEn: field<HTMLTextAreaElement>('body-en').value.trim(),
-      status: field<HTMLSelectElement>('status').value as Status,
-      publishDate: field<HTMLInputElement>('publish-date').value,
-      pinned: field<HTMLInputElement>('pinned').checked,
-      updatedAt: new Date().toISOString()
-    };
-    if (!item.titleJa || !item.bodyJa) { message.textContent = '日本語のタイトルと本文を入力してください。'; return; }
-    if (existing) items = items.map(entry => entry.id === id ? item : entry);
-    else items.unshift(item);
-    saveStorage();
-    resetForm();
-  });
-
-  $('reset-button', HTMLButtonElement).addEventListener('click', resetForm);
-  $('search', HTMLInputElement).addEventListener('input', render);
-  $('filter', HTMLSelectElement).addEventListener('change', render);
-
-  list.addEventListener('click', event => {
-    const target = event.target as HTMLElement;
-    const button = target.closest<HTMLButtonElement>('button[data-action]');
-    const row = target.closest<HTMLElement>('.announcement-row');
-    if (!button || !row) return;
-    const item = items.find(entry => entry.id === row.dataset.id);
-    if (!item) return;
-    if (button.dataset.action === 'delete') {
-      if (!confirm('このお知らせを削除しますか？')) return;
-      items = items.filter(entry => entry.id !== item.id);
-      saveStorage();
-    } else if (button.dataset.action === 'edit') {
-      field<HTMLInputElement>('item-id').value = item.id;
-      field<HTMLInputElement>('title-ja').value = item.titleJa;
-      field<HTMLInputElement>('title-en').value = item.titleEn;
-      field<HTMLTextAreaElement>('body-ja').value = item.bodyJa;
-      field<HTMLTextAreaElement>('body-en').value = item.bodyEn;
-      field<HTMLSelectElement>('status').value = item.status;
-      field<HTMLInputElement>('publish-date').value = item.publishDate;
-      field<HTMLInputElement>('pinned').checked = item.pinned;
-      $('editor-heading', HTMLElement).textContent = 'お知らせを編集';
-      $('save-button', HTMLButtonElement).textContent = '変更を保存';
-      message.textContent = '編集中です。保存するとブラウザ内のデータが更新されます。';
-      field<HTMLInputElement>('title-ja').focus();
-    } else if (button.dataset.action === 'preview') {
-      $('preview-title', HTMLElement).textContent = item.titleJa;
-      $('preview-meta', HTMLElement).textContent = statusLabel(item.status) + (item.publishDate ? ' ・ ' + item.publishDate.replace('T',' ') : '');
-      $('preview-body', HTMLElement).textContent = item.bodyJa;
-      dialog.showModal();
-    }
-  });
-
-  $('export-button', HTMLButtonElement).addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),announcements:items},null,2)], {type:'application/json'});
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = url; anchor.download = 'iwashi-announcements-backup.json'; anchor.click();
-    URL.revokeObjectURL(url);
-  });
-
-  $('import-file', HTMLInputElement).addEventListener('change', async event => {
-    const input = event.currentTarget as HTMLInputElement;
-    const file = input.files?.[0];
-    if (!file) return;
-    try {
-      const parsed = JSON.parse(await file.text());
-      const incoming = Array.isArray(parsed) ? parsed : parsed.announcements;
-      if (!Array.isArray(incoming) || !incoming.every(item => item && typeof item.id === 'string' && typeof item.titleJa === 'string' && typeof item.bodyJa === 'string' && ['draft','published','scheduled'].includes(item.status))) {
-        throw new Error('形式が一致しません');
-      }
-      if (!confirm(`${incoming.length}件のお知らせを読み込みます。現在のデータは置き換えられます。続行しますか？`)) return;
-      items = incoming;
-      saveStorage();
-      resetForm();
-      message.textContent = 'JSONを読み込みました。公開サイトには反映されていません。';
-    } catch {
-      message.textContent = 'JSONを読み込めませんでした。正しいバックアップファイルを選択してください。';
-    } finally { input.value = ''; }
-  });
-
-  items = readStorage();
-  render();
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
+const supabase=createClient('https://gxgfeotfwhmulsooxjeq.supabase.co','sb_publishable_4Vn7_XpadnIr_NzOWGSuFQ_xZEroYJt');
+type Status='draft'|'published'|'scheduled';
+type Item={id:string;titleJa:string;titleEn:string;bodyJa:string;bodyEn:string;status:Status;publishDate:string;pinned:boolean;updatedAt:string};
+const $=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
+const field=<T extends HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>(id:string)=>$(id) as T;
+const form=$<HTMLFormElement>('announcement-form'),list=$<HTMLElement>('announcement-list'),msg=$<HTMLElement>('form-message'),dialog=$<HTMLDialogElement>('preview-dialog');
+let items:Item[]=[],user:any=null;
+const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+const label=(s:Status)=>s==='published'?'公開中':s==='scheduled'?'公開予約':'下書き';
+const say=(s:string,err=false)=>{msg.textContent=s;msg.style.color=err?'#e58b8b':'var(--accent)'};
+const localDate=(v:string|null)=>{if(!v)return '';const d=new Date(v);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+function show(u:any){user=u;$<HTMLElement>('login-panel').hidden=!!u;$<HTMLElement>('admin-workspace').hidden=!u;$<HTMLElement>('admin-session').hidden=!u;$('session-email').textContent=u?.email||''}
+function reset(){form.reset();$('item-id').value='';$('editor-heading').textContent='お知らせを作成';$('save-button').textContent='保存する';msg.textContent=''}
+async function load(){const {data,error}=await supabase.from('announcements').select('*').order('created_at',{ascending:false});if(error)throw error;items=(data||[]).map((r:any)=>({id:r.id,titleJa:r.title_ja,titleEn:r.title_en||'',bodyJa:r.body_ja,bodyEn:r.body_en||'',status:r.status,publishDate:localDate(r.publish_at),pinned:r.pinned,updatedAt:r.updated_at}));render()}
+function render(){ $('stat-all').textContent=String(items.length);$('stat-published').textContent=String(items.filter(x=>x.status!=='draft').length);$('stat-draft').textContent=String(items.filter(x=>x.status==='draft').length);const q=field<HTMLInputElement>('search').value.trim().toLowerCase(),f=field<HTMLSelectElement>('filter').value;const arr=items.filter(x=>(f==='all'||x.status===f)&&[x.titleJa,x.titleEn,x.bodyJa,x.bodyEn].join(' ').toLowerCase().includes(q)).sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.updatedAt.localeCompare(a.updatedAt));list.innerHTML=arr.length?arr.map(x=>`<article class="announcement-row" data-id="${esc(x.id)}"><div class="row-top"><span class="status-pill ${x.status}">${label(x.status)}</span>${x.pinned?'<span class="pin-label">◆ PINNED</span>':''}</div><h3>${esc(x.titleJa)}</h3><p>${esc(x.bodyJa.slice(0,150))}</p><div class="row-meta">${x.status==='scheduled'?'公開予定：'+esc(x.publishDate):'更新：'+new Date(x.updatedAt).toLocaleString('ja-JP')}</div><div class="row-actions"><button data-action="preview">プレビュー</button><button data-action="edit">編集</button><button data-action="delete">削除</button></div></article>`).join(''):'<div class="empty-state"><strong>お知らせはありません</strong><p>左のフォームから作成できます。</p></div>'}
+async function activate(u:any){if(!u){show(null);return}const {data,error}=await supabase.from('site_admins').select('user_id').eq('user_id',u.id).maybeSingle();if(error||!data){await supabase.auth.signOut();show(null);$('login-message').textContent='このアカウントには管理者権限がありません。';return}show(u);try{await load()}catch(e){say('読み込み失敗：'+(e as Error).message,true)}}
+$('login-form').addEventListener('submit',async e=>{e.preventDefault();const b=$<HTMLButtonElement>('login-button');b.disabled=true;$('login-message').textContent='認証しています…';const {data,error}=await supabase.auth.signInWithPassword({email:field<HTMLInputElement>('login-email').value.trim(),password:field<HTMLInputElement>('login-password').value});b.disabled=false;if(error){$('login-message').textContent='ログインできません。認証情報をご確認ください。';return}await activate(data.user)});
+$('logout-button').addEventListener('click',async()=>{await supabase.auth.signOut();items=[];render();show(null)});
+form.addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const id=field<HTMLInputElement>('item-id').value,status=field<HTMLSelectElement>('status').value as Status,date=field<HTMLInputElement>('publish-date').value;if(status==='scheduled'&&(!date||new Date(date).getTime()<=Date.now())){say('予約公開には未来の日時を指定してください。',true);return}const payload={title_ja:field<HTMLInputElement>('title-ja').value.trim(),title_en:field<HTMLInputElement>('title-en').value.trim(),body_ja:field<HTMLTextAreaElement>('body-ja').value.trim(),body_en:field<HTMLTextAreaElement>('body-en').value.trim(),status,publish_at:status==='scheduled'?new Date(date).toISOString():null,pinned:field<HTMLInputElement>('pinned').checked,created_by:user.id};if(!payload.title_ja||!payload.body_ja){say('日本語のタイトルと本文は必須です。',true);return}const b=$<HTMLButtonElement>('save-button');b.disabled=true;const result=id?await supabase.from('announcements').update(payload).eq('id',id):await supabase.from('announcements').insert(payload);b.disabled=false;if(result.error){say('保存失敗：'+result.error.message,true);return}await load();say(status==='published'?'公開しました。':status==='scheduled'?'予約を登録しました。指定日時に自動公開されます。':'下書きを保存しました。');reset()});
+$('reset-button').addEventListener('click',reset);$('search').addEventListener('input',render);$('filter').addEventListener('change',render);
+list.addEventListener('click',async e=>{const b=(e.target as HTMLElement).closest<HTMLButtonElement>('button[data-action]'),row=(e.target as HTMLElement).closest<HTMLElement>('.announcement-row');if(!b||!row)return;const x=items.find(i=>i.id===row.dataset.id);if(!x)return;if(b.dataset.action==='delete'){if(!confirm('このお知らせを削除しますか？'))return;const {error}=await supabase.from('announcements').delete().eq('id',x.id);if(error){say('削除失敗：'+error.message,true);return}await load();say('削除しました')}else if(b.dataset.action==='edit'){$('item-id').value=x.id;field<HTMLInputElement>('title-ja').value=x.titleJa;field<HTMLInputElement>('title-en').value=x.titleEn;field<HTMLTextAreaElement>('body-ja').value=x.bodyJa;field<HTMLTextAreaElement>('body-en').value=x.bodyEn;field<HTMLSelectElement>('status').value=x.status;field<HTMLInputElement>('publish-date').value=x.publishDate;field<HTMLInputElement>('pinned').checked=x.pinned;$('editor-heading').textContent='お知らせを編集';$('save-button').textContent='変更を保存';field<HTMLInputElement>('title-ja').focus()}else{$('preview-title').textContent=x.titleJa;$('preview-meta').textContent=label(x.status);$('preview-body').textContent=x.bodyJa;dialog.showModal()}});
+show(null);const {data:{session}}=await supabase.auth.getSession();if(session?.user)await activate(session.user);
 </script>
