@@ -21,7 +21,7 @@ const canonical = `https://iwashi-pui.github.io${path}`;
       (() => {
         const root = document.documentElement;
         // Enable scroll-reveal hiding only after JavaScript has actually started.
-        root.classList.add("js-enabled");
+        root.classList.add("js-enabled", "is-loading");
         let savedTheme = null;
         try {
           savedTheme = window.localStorage.getItem("iwashi-theme");
@@ -53,6 +53,12 @@ const canonical = `https://iwashi-pui.github.io${path}`;
     <title>{title}</title>
   </head>
   <body>
+    <div class="page-loader" role="status" aria-label={isJa ? 'ページを読み込んでいます' : 'Loading page'}>
+      <div class="loader-brand">iwashi_pui<span>.</span></div>
+      <div class="loader-spinner" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="loader-caption">{isJa ? 'IDEAS IN MOTION' : 'IDEAS IN MOTION'}</div>
+      <div class="loader-track" aria-hidden="true"><span></span></div>
+    </div>
     <a class="skip-link" href="#main-content">{isJa ? '本文へスキップ' : 'Skip to content'}</a>
     <header class="site-header"><div class="wrap nav">
       <a class="brand" href={'/' + lang + '/'} aria-label="iwashi_pui home"><img class="brand-cat" src="/images/Pui_cat.png" alt="" /> iwashi_pui<span class="brand-dot">.</span></a>
@@ -125,6 +131,19 @@ const canonical = `https://iwashi-pui.github.io${path}`;
           // If scroll observation is unavailable, show every section immediately.
           revealAll();
           console.warn('Scroll reveal was disabled; all content remains visible.', error);
+        }
+        const loader = document.querySelector<HTMLElement>('.page-loader');
+        const finishLoading = () => {
+          root.classList.remove('is-loading');
+          root.classList.add('is-ready');
+          loader?.setAttribute('aria-hidden', 'true');
+        };
+        if (loader) {
+          window.addEventListener('load', finishLoading, { once: true });
+          window.setTimeout(finishLoading, 2600);
+          if (document.readyState === 'complete') window.setTimeout(finishLoading, 120);
+        } else {
+          finishLoading();
         }
       })();
     </script>
