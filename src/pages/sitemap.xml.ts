@@ -1,5 +1,5 @@
 const origin = 'https://iwashi-pui.github.io';
-const pages = ['', 'about/', 'history/', 'activities/', 'projects/', 'announcements/', 'gallery/', 'links/'];
+const pages = ['', 'about/', 'history/', 'activities/', 'projects/', 'announcements/', 'gallery/', 'links/', 'contact/'];
 
 export const GET = () => {
   const urls = pages.flatMap((page) => {
