@@ -136,16 +136,14 @@ const seoDescription = seoDescriptions[page];
     <div class="eyebrow">{content.eyebrow} <span class="page-number">/ 0{pages.indexOf(page)+1}</span></div>
     <h1 class="gradient">{content.title}</h1>
     <p class="lead">{content.lead}</p>
-    <div class="page-cat-wrap" aria-hidden="true"><img class="page-cat" class={'page-cat page-cat-' + page} src={catArtwork[page].src} alt="" loading="lazy" decoding="async" /></div>
-    <h1 class="gradient">{content.title}</h1>
-    <p class="lead">{content.lead}</p>
+    <div class="page-cat-wrap" aria-hidden="true"><img class={'page-cat page-cat-' + page} src={catArtwork[page].src} alt="" loading="lazy" decoding="async" /></div>
   </section>
   <section class="section wrap page-content">
     <div class="content-panel reveal-on-scroll is-visible">
       <div class="panel-marker">◈ &nbsp; IWASHI_PUI</div>
-      <h2>{content.heading}</h2>
+      {page !== 'announcements' && <h2>{content.heading}</h2>}
       {page === 'about' && <img class="profile-cat" src="/images/Pui_cat.png" alt={ja ? 'iwashiのプロフィール画像：ネコのイラスト' : 'iwashi profile illustration: a cat'} />}
-      {'body' in content && Array.isArray(content.body) && content.body.map(paragraph => <p>{paragraph}</p>)}
+      {page !== 'announcements' && 'body' in content && Array.isArray(content.body) && content.body.map(paragraph => <p>{paragraph}</p>)}
       {page === 'announcements' && <div id="announcements-live-list" class="public-announcements" data-lang={lang}><p class="announcement-loading">{ja ? 'お知らせを読み込んでいます…' : 'Loading announcements…'}</p></div>}
       {page !== 'announcements' && 'body' in content && typeof content.body === 'string' && <p>{content.body}</p>}
       {'tagline' in content && <p class="tagline">{content.tagline}</p>}
