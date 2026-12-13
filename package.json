@@ -13,5 +13,8 @@
     "@astrojs/check": "^0.9.4",
     "astro": "^5.16.6",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "rollup": "4.70.2"
   }
 }
