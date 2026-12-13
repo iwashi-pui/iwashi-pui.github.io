@@ -3,7 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const pages = ['about','activities','projects','announcements','gallery','links'];
 export function getStaticPaths() {
-  return pages.flatMap(page => ['ja','en'].map(lang => ({ params: { lang, page } })));
+  const routePages = ['about','activities','projects','announcements','gallery','links'];
+  return routePages.flatMap(page => ['ja','en'].map(lang => ({ params: { lang, page } })));
 }
 const { lang } = Astro.params;
 const page = Astro.params.page as 'about' | 'activities' | 'projects' | 'announcements' | 'gallery' | 'links';
