@@ -19,7 +19,8 @@ const canonical = `https://iwashi-pui.github.io${path}`;
     <meta name="theme-color" content="#071526" id="theme-color-meta" />
     <script is:inline>
       (() => {
-        const saved = localStorage.getItem("iwashi-theme");
+        let saved = null;
+        try { saved = localStorage.getItem("iwashi-theme"); } catch { /* Storage may be unavailable. */ }
         const theme = saved === "light" ? "light" : "dark";
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
@@ -54,7 +55,7 @@ const canonical = `https://iwashi-pui.github.io${path}`;
       const setTheme = (theme: 'dark' | 'light') => {
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
-        localStorage.setItem('iwashi-theme', theme);
+        try { localStorage.setItem('iwashi-theme', theme); } catch { /* Keep the current-session theme even without storage. */ }
         if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#eef6fc' : '#071526');
         if (themeButton) {
           const light = theme === 'light';
