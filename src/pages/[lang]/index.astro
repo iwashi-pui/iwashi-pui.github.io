@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+export function getStaticPaths(){return [{params:{lang:'ja'}},{params:{lang:'en'}}];}
+const {lang}=Astro.params;
+const ja=lang==='ja';
+const cards=ja?[['PROFILE','プロフィール','活動や関心分野などを紹介します。','about'],['ACTIVITIES','活動','参加している活動やコミュニティについて。','activities'],['PROJECTS','プロジェクト','取り組んでいる企画・制作物を紹介します。','projects']]:[['PROFILE','About','A little introduction, interests and background.','about'],['ACTIVITIES','Activities','Communities and areas I take part in.','activities'],['PROJECTS','Projects','Things I am building, creating and exploring.','projects']];
+---
+<BaseLayout lang={lang} title="iwashi_pui Official Website" description="Connecting Ideas. Creating the Future.">
+  <section class="hero wrap"><div class="orb"></div><div class="reveal"><div class="eyebrow">Independent Personal Website</div><h1>Connecting Ideas.<br/><span class="gradient">Creating the Future.</span></h1><p class="lead">{ja?'アイデアをつなぎ、未来をつくる。活動・プロジェクト・関心分野を発信する、個人公式ウェブサイトです。':'A personal hub for my activities, projects, ideas and interests.'}</p><div class="actions"><a class="button primary" href={'/' + lang + '/projects/'}>{ja?'プロジェクトを見る':'Explore Projects'}</a><a class="button" href={'/' + lang + '/about/'}>{ja?'プロフィール':'About Me'}</a></div></div></section>
+  <section class="section wrap"><div class="section-head"><div><div class="eyebrow">Explore</div><h2>{ja?'このサイトについて':'Explore the Site'}</h2></div><p class="section-intro">{ja?'活動や制作物、最新のお知らせをまとめています。':'A place to discover what I do and what I am working on.'}</p></div><div class="grid">{cards.map(c=><a class="card" href={'/' + lang + '/' + c[3] + '/'}><span class="card-tag">{c[0]}</span><h3>{c[1]}</h3><p>{c[2]}</p></a>)}</div></section>
+  <section class="section wrap"><div class="card"><span class="card-tag">LATEST UPDATES</span><h2>{ja?'お知らせ':'Announcements'}</h2><p>{ja?'お知らせは現在準備中です。':'Announcements will appear here as the site grows.'}</p><a href={'/' + lang + '/announcements/'}>{ja?'お知らせ一覧へ →':'View announcements →'}</a></div></section>
+</BaseLayout>
