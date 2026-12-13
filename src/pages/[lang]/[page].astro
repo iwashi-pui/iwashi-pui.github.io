@@ -11,11 +11,11 @@ const page = Astro.params.page as 'about' | 'activities' | 'projects' | 'announc
 const ja = lang === 'ja';
 
 const catArtwork: Record<typeof page, { src: string; altJa: string; altEn: string }> = {
-  about: { src: '/images/pui_cat_apple.png', altJa: 'リンゴと一緒のネコ', altEn: 'Cat with an apple' },
-  activities: { src: '/images/pui_cat_hikouki.png', altJa: '飛行機に乗るネコ', altEn: 'Cat with an airplane' },
-  projects: { src: '/images/pui_cat_umi.png', altJa: '海をテーマにしたネコ', altEn: 'Ocean-themed cat' },
-  announcements: { src: '/images/pui_cat_yoru.png', altJa: '夜をテーマにしたネコ', altEn: 'Night-themed cat' },
-  gallery: { src: '/images/pui_cat_sleep.png', altJa: '眠っているネコ', altEn: 'Sleeping cat' },
+  about: { src: '/images/pui_cat_apple.png', altJa: 'リンゴと一緒のプイ', altEn: 'Pui with an apple' },
+  activities: { src: '/images/pui_cat_hikouki.png', altJa: '飛行機に乗るプイ', altEn: 'Pui on an airplane' },
+  projects: { src: '/images/pui_cat_umi.png', altJa: '海を楽しむプイ', altEn: 'Pui by the sea' },
+  announcements: { src: '/images/pui_cat_yoru.png', altJa: '夜を過ごすプイ', altEn: 'Pui at night' },
+  gallery: { src: '/images/pui_cat_sleep.png', altJa: '眠っているプイ', altEn: 'Sleeping Pui' },
   links: { src: '/images/pui_cat_apple.png', altJa: 'リンゴと一緒のネコ', altEn: 'Cat with an apple' }
 };
 
@@ -30,6 +30,7 @@ const data = {
       'MinecraftやDiscordコミュニティを中心に、コミュニティ運営やプロジェクトの企画・管理、組織づくりなどに取り組んでいます。',
       '活動では、単に企画を実行するだけでなく、仕組みを考え、継続的に運営できる環境をつくることを大切にしています。',
       'また、PC・IT技術、プログラミング、AI、映像制作などにも関心があり、新しい技術やアイデアを実際の形にすることを目指しています。ソフトウェアだけでなく、ハードウェアに関することにも取り組んでいます。',
+      'ちなみに、名前の「iwashi_pui」は、ネコのプイに由来しています。このサイトに登場するイラストは、いろいろな姿をしたプイです。',
       'このWebサイトでは、これまでの活動や現在進行中のプロジェクト、各種お知らせなどを発信していきます。'
     ],
     tagline: '流されず、鰯の群れの先頭で。'
@@ -42,6 +43,7 @@ const data = {
       'I work on community management, project planning and coordination, and organizational development, mainly around Minecraft and Discord communities.',
       'I value not only carrying out ideas, but also designing systems and creating environments that can be operated sustainably.',
       'I am also interested in PC and IT, programming, AI, and video production. I enjoy turning new technologies and ideas into tangible results, working with both software and hardware.',
+      'The “pui” in iwashi_pui comes from my cat, Pui. The illustrations throughout this site show Pui in different moods and scenes.',
       'This website shares my past activities, ongoing projects, and announcements.'
     ],
     tagline: 'Stay true. Lead the school of sardines.'
@@ -142,7 +144,7 @@ const seoDescription = seoDescriptions[page];
     <div class="content-panel reveal-on-scroll is-visible">
       <div class="panel-marker">◈ &nbsp; IWASHI_PUI</div>
       {page !== 'announcements' && <h2>{content.heading}</h2>}
-      {page === 'about' && <img class="profile-cat" src="/images/Pui_cat.png" alt={ja ? 'iwashiのプロフィール画像：ネコのイラスト' : 'iwashi profile illustration: a cat'} />}
+      {page === 'about' && <img class="profile-cat" src="/images/Pui_cat.png" alt={ja ? 'プイのイラスト' : 'Illustration of Pui'} />}
       {page !== 'announcements' && 'body' in content && Array.isArray(content.body) && content.body.map(paragraph => <p>{paragraph}</p>)}
       {page === 'announcements' && <div id="announcements-live-list" class="public-announcements" data-lang={lang}><p class="announcement-loading">{ja ? 'お知らせを読み込んでいます…' : 'Loading announcements…'}</p></div>}
       {page !== 'announcements' && 'body' in content && typeof content.body === 'string' && <p>{content.body}</p>}
