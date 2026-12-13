@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const pages = ['about','activities','projects','announcements','gallery','links'];
 export function getStaticPaths(){return pages.flatMap(page=>['ja','en'].map(lang=>({params:{lang,page}})));}
 const {lang}=Astro.params;
-const page=Astro.params.page;
+const page=Astro.params.page as 'about' | 'activities' | 'projects' | 'announcements' | 'gallery' | 'links';
 const ja=lang==='ja';
 const data={
 about:ja?{eyebrow:'PROFILE',title:'プロフィール',lead:'このウェブサイトと、ここから発信する活動について。',heading:'はじめまして。',body:'iwashi_pui の個人公式ウェブサイトです。興味を持ったことを調べ、考え、試し、かたちにしていく活動を紹介します。プロフィールや関心分野などの詳細は、内容を整理しながら順次公開していきます。'}:{eyebrow:'PROFILE',title:'About',lead:'A little about this website and the activities shared here.',heading:'Hello, world.',body:'Welcome to the official personal website of iwashi_pui. This is a place to share interests, activities and projects. More profile details will be added as the site develops.'},
