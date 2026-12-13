@@ -3,8 +3,8 @@ import '../styles/global.css';
 const { title = 'iwashi_pui Official Website', description = 'Connecting Ideas. Creating the Future.', lang = 'ja' } = Astro.props;
 const isJa = lang === 'ja';
 const nav = isJa
-  ? [{href:'',label:'ホーム'},{href:'/about',label:'プロフィール'},{href:'/history',label:'歩み'},{href:'/activities',label:'活動'},{href:'/projects',label:'プロジェクト'},{href:'/announcements',label:'お知らせ'},{href:'/gallery',label:'ギャラリー'},{href:'/links',label:'リンク'}]
-  : [{href:'',label:'HOME'},{href:'/about',label:'ABOUT'},{href:'/history',label:'HISTORY'},{href:'/activities',label:'ACTIVITIES'},{href:'/projects',label:'PROJECTS'},{href:'/announcements',label:'NEWS'},{href:'/gallery',label:'GALLERY'},{href:'/links',label:'LINKS'}];
+  ? [{href:'',label:'ホーム'},{href:'/about',label:'プロフィール'},{href:'/history',label:'歩み'},{href:'/activities',label:'活動'},{href:'/projects',label:'プロジェクト'},{href:'/announcements',label:'お知らせ'},{href:'/gallery',label:'ギャラリー'},{href:'/links',label:'リンク'},{href:'/contact',label:'連絡先'}]
+  : [{href:'',label:'HOME'},{href:'/about',label:'ABOUT'},{href:'/history',label:'HISTORY'},{href:'/activities',label:'ACTIVITIES'},{href:'/projects',label:'PROJECTS'},{href:'/announcements',label:'NEWS'},{href:'/gallery',label:'GALLERY'},{href:'/links',label:'LINKS'},{href:'/contact',label:'CONTACT'}];
 const path = Astro.url.pathname;
 const otherLang = isJa ? 'en' : 'ja';
 const pagePart = path.replace(/^\/(ja|en)/,'');
