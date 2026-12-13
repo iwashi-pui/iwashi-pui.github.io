@@ -7,7 +7,7 @@ const cards=ja
   ? [['01 / PROFILE','プロフィール','このサイトと運営者について紹介します。','about'],['02 / ACTIVITIES','活動','参加している活動やコミュニティについて。','activities'],['03 / PROJECTS','プロジェクト','企画・制作しているプロジェクトを紹介します。','projects'],['04 / GALLERY','ギャラリー','作品や制作物のビジュアルをまとめます。','gallery'],['05 / LINKS','リンク','各種ウェブサイト・SNSへのリンクです。','links'],['06 / NEWS','お知らせ','活動やサイトの更新情報を掲載します。','announcements']]
   : [['01 / PROFILE','About','An introduction to this website and its creator.','about'],['02 / ACTIVITIES','Activities','Communities and areas I take part in.','activities'],['03 / PROJECTS','Projects','Projects, experiments and things I create.','projects'],['04 / GALLERY','Gallery','A visual collection of selected works.','gallery'],['05 / LINKS','Links','Websites and social profiles.','links'],['06 / NEWS','Announcements','Updates about activities and this website.','announcements']];
 ---
-<BaseLayout lang={lang} title="iwashi_pui Official Website" description={ja ? '流されず、鰯の群れの先頭で。活動・プロジェクト・アイデアを発信する個人公式ウェブサイト。' : 'Stay true. Lead the school of sardines. A personal hub for activities, projects and ideas.'}>
+<BaseLayout lang={lang} title={ja ? 'iwashi_pui Official Website | 流されず、鰯の群れの先頭で。' : 'iwashi_pui Official Website | Stay true. Lead the school of sardines.'} description={ja ? 'iwashi_puiの個人公式ウェブサイト。Minecraft・Discordコミュニティ運営、プロジェクト、PC・IT、プログラミング、AIなどの活動や関心を発信します。' : 'The personal website of iwashi_pui, sharing community management, projects, technology, programming, AI, and creative interests.'}>
   <section class="hero hero-cinematic">
     <canvas class="hero-particles" aria-hidden="true"></canvas>
     <div class="hero-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
