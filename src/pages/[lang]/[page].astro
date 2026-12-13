@@ -115,15 +115,22 @@ const content = data[page];
     <div class="content-panel reveal-on-scroll is-visible">
       <div class="panel-marker">◈ &nbsp; IWASHI_PUI</div>
       <h2>{content.heading}</h2>
+      {page === 'about' && <img class="profile-cat" src="/images/Pui_cat.png" alt={ja ? 'iwashiのプロフィール画像：ネコのイラスト' : 'iwashi profile illustration: a cat'} />}
       {'body' in content && Array.isArray(content.body) && content.body.map(paragraph => <p>{paragraph}</p>)}
       {'body' in content && typeof content.body === 'string' && <p>{content.body}</p>}
       {'tagline' in content && <p class="tagline">{content.tagline}</p>}
       {'sections' in content && <div class="activity-list">{content.sections.map(section => <article class="activity-item">
+        {section.title.includes('Japan Nexus') && <img class="activity-logo mjx-logo" src="/images/MJX_logo.png" alt="MTR Japan Nexus logo" />}
+        {section.title.includes('Global Server Alliance') && <img class="activity-logo" src="/images/MGSA_Logo.png" alt="MTR Global Server Alliance logo" />}
+        {section.title.includes('Technology & Transport') && <img class="activity-logo" src="/images/MTTS_logo.png" alt="Technology & Transport Server logo" />}
         <h3>{section.title}</h3>
-        {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        {section.paragraphs.map(paragraph => <p>{paragraph}</p>}
         <p><a href={section.url} target="_blank" rel="noopener noreferrer">{section.linkLabel} ↗</a></p>
       </article>)}</div>}
       {'links' in content && <div class="link-list">{content.links.map(item => <article class="link-item">
+        {item.title.includes('Japan Nexus') && <img class="link-logo mjx-logo" src="/images/MJX_logo.png" alt="MTR Japan Nexus logo" />}
+        {item.title.includes('Global Server Alliance') && <img class="link-logo" src="/images/MGSA_Logo.png" alt="MTR Global Server Alliance logo" />}
+        {item.title.includes('Technology & Transport') && <img class="link-logo" src="/images/MTTS_logo.png" alt="Technology & Transport Server logo" />}
         <h3>{item.title}</h3>
         <a href={item.url} target="_blank" rel="noopener noreferrer">{item.label} ↗</a>
       </article>)}</div>}
