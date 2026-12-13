@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+export function getStaticPaths(){return ['about','activities','projects','announcements'].flatMap(page=>['ja','en'].map(lang=>({params:{lang,page}})));}
+const {lang,page}=Astro.params;
+const ja=lang==='ja';
+const data={
+about:ja?['プロフィール','アイデアや技術への関心を起点に、さまざまな活動や制作に取り組んでいます。','このページでは、プロフィール・関心分野・外部リンクなどを順次公開していきます。']:['About','I explore ideas, technology and creative projects through a range of independent activities.','This page will introduce my profile, interests and links.'],
+activities:ja?['活動','コミュニティ運営、Minecraft、企画・制度設計など、幅広い分野で活動しています。','活動内容や役割、これまでの取り組みを今後掲載します。']:['Activities','Community management, Minecraft, project planning and system design are among my areas of activity.','More details about activities and roles will be added here.'],
+projects:ja?['プロジェクト','企画・開発・制作中のプロジェクトを紹介します。','各プロジェクトの概要、進捗状況、使用技術、関連リンクなどを掲載予定です。']:['Projects','A collection of projects I plan, build and create.','Project descriptions, status, technologies and related links will be added here.'],
+announcements:ja?['お知らせ','活動やウェブサイトに関する更新情報を掲載します。','現在、お知らせはありません。']:['Announcements','Updates about my activities and this website.','There are no announcements yet.']
+};
+const [heading,lead,body]=data[page];
+const labels={about:ja?'ABOUT':'ABOUT',activities:ja?'ACTIVITIES':'ACTIVITIES',projects:ja?'PROJECTS':'PROJECTS',announcements:ja?'NEWS':'NEWS'};
+---
+<BaseLayout lang={lang} title={`${heading} | iwashi_pui`} description={lead}>
+  <section class="page-hero wrap"><div class="eyebrow">{labels[page]}</div><h1 class="gradient">{heading}</h1><p class="lead">{lead}</p></section>
+  <section class="section wrap"><div class="content-panel"><h2>{ja?'準備中':'Coming Soon'}</h2><p>{body}</p></div></section>
+</BaseLayout>
