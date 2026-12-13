@@ -104,8 +104,24 @@ const data = {
 };
 
 const content = data[page];
+const seoDescriptions = ja ? {
+  about: 'iwashi_puiのプロフィール。Minecraft・Discordコミュニティ運営、プロジェクト企画、PC・IT・プログラミング・AI・映像制作などの関心分野を紹介します。',
+  activities: 'MGSA、MJX、MTTS、MTR Japan Usersなど、iwashi_puiが携わるMinecraft・MTRコミュニティの運営活動を紹介します。',
+  projects: 'iwashi_puiが企画・開発・制作するプロジェクトの紹介ページです。公開準備が整った内容から掲載します。',
+  announcements: 'iwashi_puiの活動や個人公式ウェブサイトに関するお知らせ・更新情報を掲載します。',
+  gallery: 'iwashi_puiの制作物、作品、活動の記録を掲載するビジュアルギャラリーです。',
+  links: 'MGSA、MTR Japan Nexus、MTTS、MTR Japan Users、iwashi_puiのブログなど、関連する公式サイトへのリンク集です。'
+} : {
+  about: 'Learn about iwashi_pui, including community management, project coordination, PC and IT, programming, AI, and creative interests.',
+  activities: 'Explore iwashi_pui’s activities in Minecraft and MTR communities, including MGSA, MTR Japan Nexus, MTTS, and MTR Japan Users.',
+  projects: 'Projects planned, developed, and created by iwashi_pui. New public project information will be added as it becomes available.',
+  announcements: 'News and updates about iwashi_pui’s activities and this personal website.',
+  gallery: 'A visual gallery of selected works, creations, and activity highlights by iwashi_pui.',
+  links: 'Useful links to MGSA, MTR Japan Nexus, MTTS, MTR Japan Users, and iwashi_pui’s blog.'
+};
+const seoDescription = seoDescriptions[page];
 ---
-<BaseLayout lang={lang} title={`${content.title} | iwashi_pui`} description={content.lead}>
+<BaseLayout lang={lang} title={`${content.title} | iwashi_pui`} description={seoDescription}>
   <section class="page-hero wrap">
     <div class="eyebrow">{content.eyebrow} <span class="page-number">/ 0{pages.indexOf(page)+1}</span></div>
     <h1 class="gradient">{content.title}</h1>
