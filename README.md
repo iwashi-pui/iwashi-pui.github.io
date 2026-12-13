@@ -2,30 +2,48 @@
 
 **Connecting Ideas. Creating the Future.**
 
-A bilingual personal website and public portfolio for iwashi_pui.
+The public personal website of iwashi_pui, built with Astro and TypeScript.
 
-## Languages
-- Japanese: `/ja/`
-- English: `/en/`
+## Website
 
-## Technology
-- Astro
-- TypeScript
-- CSS
+- Production URL: https://iwashi-pui.github.io/
+- Japanese: https://iwashi-pui.github.io/ja/
+- English: https://iwashi-pui.github.io/en/
 
-## Development
+The root page automatically selects Japanese or English based on the visitor's browser language. Both language versions have independent routes and content.
+
+## Sections
+
+- Home
+- About / Profile
+- Activities
+- Projects
+- Announcements
+- Gallery
+- Links
+
+## Local development
+
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Build the site with:
+Run the type and content checks and build the static website:
 
 ```bash
+npm run check
 npm run build
 ```
 
-## Project status
+The production files are generated in `dist/`.
 
-Initial public-site foundation. The authenticated content-management system, database, and media storage will be implemented in a later phase. Do not put credentials or secrets in this repository.
+## Deployment
+
+The `Deploy to GitHub Pages` workflow builds the site and deploys `dist/` whenever changes are pushed to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+
+## Roadmap
+
+The first milestone is the public bilingual website. A secure administration area, database-backed content editing, and media uploads are planned as later phases. Never commit credentials, API keys, or private user data to this repository.
