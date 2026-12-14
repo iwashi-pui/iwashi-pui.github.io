@@ -1039,3 +1039,5 @@ html.is-intro-finished .intro-content { animation:intro-content-exit .45s ease f
   .intro-orbit { opacity:1; transform:translate(-50%,-50%); }
   html.is-intro-finished .site-intro { transition:opacity .15s; animation:intro-exit .15s forwards; }
 }
+
+html.is-intro-finished .page-loader { display:none !important; }
