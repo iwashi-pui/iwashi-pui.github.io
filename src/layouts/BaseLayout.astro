@@ -98,6 +98,19 @@ const isHome = pagePart === '' || pagePart === '/';
     <footer class="site-footer"><div class="wrap footer-row"><div><a class="footer-brand" href={'/' + lang + '/'}>◈ iwashi_pui</a><p>{isJa ? 'アイデアをつなぎ、未来をつくる。' : 'Connecting Ideas. Creating the Future.'}</p></div><div class="footer-meta"><span>© {new Date().getFullYear()} iwashi_pui</span><span>{isJa ? '個人公式ウェブサイト' : 'Independent personal website'}</span></div><p class="ai-disclosure">{isJa ? 'このホームページの制作に、一部AIを使用しています。' : 'AI was used in part to create this website.'}</p></div></footer>
     <script>
       (() => {
+        // Protect every Pui illustration consistently, including images added later.
+        const isPuiIllustration = (element: EventTarget | null): element is HTMLImageElement => {
+          if (!(element instanceof HTMLImageElement)) return false;
+          const source = element.getAttribute('src') || '';
+          return /\/images\/(?:Pui_cat|pui_cat_[^/]+)/i.test(source);
+        };
+        document.addEventListener('contextmenu', (event) => {
+          if (isPuiIllustration(event.target)) event.preventDefault();
+        });
+        document.addEventListener('dragstart', (event) => {
+          if (isPuiIllustration(event.target)) event.preventDefault();
+        });
+
         const root = document.documentElement;
         const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
         const themeMeta = document.querySelector<HTMLMetaElement>('#theme-color-meta');
