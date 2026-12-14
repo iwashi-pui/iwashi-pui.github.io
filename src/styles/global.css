@@ -1041,3 +1041,13 @@ html.is-intro-finished .intro-content { animation:intro-content-exit .45s ease f
 }
 
 html.is-intro-finished .page-loader { display:none !important; }
+
+
+/* Pui artwork: discourage casual saving and dragging across every page. */
+img[src*="Pui_cat"],
+img[src*="pui_cat_"] {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
