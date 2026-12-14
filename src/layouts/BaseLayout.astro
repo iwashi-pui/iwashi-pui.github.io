@@ -65,6 +65,7 @@ const isHome = pagePart === '' || pagePart === '/';
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="site-ambient-field" aria-hidden="true"><span></span><span></span><span></span></div>
     {isHome && <div class="site-intro" id="site-intro" role="status" aria-label={isJa ? 'iwashi_puiのウェブサイトへようこそ' : 'Welcome to iwashi_pui'} aria-hidden="true">
       <div class="intro-noise" aria-hidden="true"></div>
       <div class="intro-orbit intro-orbit-a" aria-hidden="true"></div>
@@ -110,6 +111,76 @@ const isHome = pagePart === '' || pagePart === '/';
         document.addEventListener('dragstart', (event) => {
           if (isPuiIllustration(event.target)) event.preventDefault();
         });
+
+        // Pui reacts gently to pointer and touch interaction without blocking navigation.
+        document.querySelectorAll<HTMLImageElement>('img[src*="Pui_cat"], img[src*="pui_cat_"]').forEach((image) => {
+          image.classList.add('pui-interactive');
+          image.addEventListener('pointerdown', () => {
+            image.classList.remove('pui-tap');
+            void image.offsetWidth;
+            image.classList.add('pui-tap');
+            window.setTimeout(() => image.classList.remove('pui-tap'), 620);
+          }, { passive: true });
+        });
+
+        // Accessible gallery lightbox with keyboard and touch-friendly controls.
+        const galleryImages = Array.from(document.querySelectorAll<HTMLButtonElement>('.gallery-item'));
+        if (galleryImages.length) {
+          let galleryIndex = 0;
+          const dialog = document.createElement('div');
+          dialog.className = 'gallery-lightbox';
+          dialog.setAttribute('role', 'dialog');
+          dialog.setAttribute('aria-modal', 'true');
+          dialog.setAttribute('aria-label', document.documentElement.lang === 'ja' ? '画像ギャラリー' : 'Image gallery');
+          dialog.hidden = true;
+          dialog.innerHTML = '<button class="gallery-close" type="button" aria-label="Close">×</button><button class="gallery-prev" type="button" aria-label="Previous image">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="gallery-next" type="button" aria-label="Next image">›</button><div class="gallery-count" aria-live="polite"></div>';
+          document.body.append(dialog);
+          const lightboxImage = dialog.querySelector<HTMLImageElement>('figure img')!;
+          const caption = dialog.querySelector<HTMLElement>('figcaption')!;
+          const count = dialog.querySelector<HTMLElement>('.gallery-count')!;
+          const showGalleryImage = (index: number) => {
+            galleryIndex = (index + galleryImages.length) % galleryImages.length;
+            const source = galleryImages[galleryIndex].querySelector('img');
+            if (!source) return;
+            lightboxImage.src = source.currentSrc || source.src;
+            lightboxImage.alt = source.alt;
+            caption.textContent = source.alt;
+            count.textContent = String(galleryIndex + 1).padStart(2, '0') + ' / ' + String(galleryImages.length).padStart(2, '0');
+          };
+          const closeGallery = () => { dialog.hidden = true; document.body.classList.remove('gallery-open'); };
+          galleryImages.forEach((button, index) => button.addEventListener('click', () => {
+            showGalleryImage(index); dialog.hidden = false; document.body.classList.add('gallery-open');
+            dialog.querySelector<HTMLButtonElement>('.gallery-close')?.focus();
+          }));
+          dialog.querySelector('.gallery-close')?.addEventListener('click', closeGallery);
+          dialog.querySelector('.gallery-prev')?.addEventListener('click', () => showGalleryImage(galleryIndex - 1));
+          dialog.querySelector('.gallery-next')?.addEventListener('click', () => showGalleryImage(galleryIndex + 1));
+          dialog.addEventListener('click', (event) => { if (event.target === dialog) closeGallery(); });
+          document.addEventListener('keydown', (event) => {
+            if (dialog.hidden) return;
+            if (event.key === 'Escape') closeGallery();
+            if (event.key === 'ArrowLeft') showGalleryImage(galleryIndex - 1);
+            if (event.key === 'ArrowRight') showGalleryImage(galleryIndex + 1);
+          });
+        }
+
+        // Draw the History timeline's luminous route as the reader moves down the page.
+        const historyTimelines = document.querySelectorAll<HTMLElement>('.history-timeline');
+        if (historyTimelines.length && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+          let timelineQueued = false;
+          const updateTimeline = () => {
+            timelineQueued = false;
+            historyTimelines.forEach((timeline) => {
+              const rect = timeline.getBoundingClientRect();
+              const progress = Math.min(1, Math.max(0, (window.innerHeight * .72 - rect.top) / Math.max(rect.height, 1)));
+              timeline.style.setProperty('--route-progress', String(progress));
+            });
+          };
+          const queueTimeline = () => { if (!timelineQueued) { timelineQueued = true; window.requestAnimationFrame(updateTimeline); } };
+          window.addEventListener('scroll', queueTimeline, { passive: true });
+          window.addEventListener('resize', queueTimeline, { passive: true });
+          updateTimeline();
+        }
 
         const root = document.documentElement;
         const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle');
