@@ -252,6 +252,7 @@ const isHome = pagePart === '' || pagePart === '/';
             const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
             if (progress) progress.style.transform = 'scaleX(' + ratio + ')';
             root.style.setProperty('--scroll-progress', String(ratio));
+            root.style.setProperty('--scroll-star-offset', (-ratio * 110).toFixed(1) + 'px');
           };
           const onScroll = () => {
             if (!scrollQueued) {
