@@ -68,7 +68,7 @@ const year = new Date().getFullYear();
 
     <script>
       // Keep the same Pui-image protection on the standalone 404 page.
-      const isPuiIllustration = (element) => element instanceof HTMLImageElement
+      const isPuiIllustration = (element: EventTarget | null): element is HTMLImageElement => element instanceof HTMLImageElement
         && /\/images\/(?:Pui_cat|pui_cat_[^/]+)/i.test(element.getAttribute('src') || '');
       document.addEventListener('contextmenu', (event) => {
         if (isPuiIllustration(event.target)) event.preventDefault();
