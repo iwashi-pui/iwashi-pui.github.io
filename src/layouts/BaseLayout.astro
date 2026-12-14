@@ -258,6 +258,7 @@ const isHome = pagePart === '' || pagePart === '/';
         };
         intro?.querySelector<HTMLButtonElement>('.intro-skip')?.addEventListener('click', finishIntro);
         if (intro && root.classList.contains('is-intro-active')) {
+          intro.setAttribute('aria-hidden', 'false');
           window.setTimeout(finishIntro, 3900);
         } else if (intro) {
           intro.setAttribute('aria-hidden', 'true');
