@@ -67,6 +67,15 @@ const year = new Date().getFullYear();
     </main>
 
     <script>
+      // Keep the same Pui-image protection on the standalone 404 page.
+      const isPuiIllustration = (element) => element instanceof HTMLImageElement
+        && /\/images\/(?:Pui_cat|pui_cat_[^/]+)/i.test(element.getAttribute('src') || '');
+      document.addEventListener('contextmenu', (event) => {
+        if (isPuiIllustration(event.target)) event.preventDefault();
+      });
+      document.addEventListener('dragstart', (event) => {
+        if (isPuiIllustration(event.target)) event.preventDefault();
+      });
       const themeButton = document.querySelector('.theme-toggle');
       const themeMeta = document.querySelector('#theme-color-meta');
       const setTheme = (theme: 'dark' | 'light') => {
