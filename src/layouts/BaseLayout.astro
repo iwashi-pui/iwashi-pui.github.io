@@ -10,9 +10,10 @@ const otherLang = isJa ? 'en' : 'ja';
 const pagePart = path.replace(/^\/(ja|en)/,'');
 const switchPath = '/' + otherLang + (pagePart || '/');
 const canonical = `https://iwashi-pui.github.io${path}`;
+const isHome = pagePart === '' || pagePart === '/';
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-home={isHome ? 'true' : 'false'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,6 +23,16 @@ const canonical = `https://iwashi-pui.github.io${path}`;
         const root = document.documentElement;
         // Enable scroll-reveal hiding only after JavaScript has actually started.
         root.classList.add("js-enabled", "is-loading");
+        let playIntro = false;
+        try {
+          playIntro = root.dataset.home === 'true' && !window.sessionStorage.getItem('iwashi-intro-seen');
+          if (playIntro) {
+            window.sessionStorage.setItem('iwashi-intro-seen', '1');
+            root.classList.add('is-intro-active');
+          }
+        } catch {
+          // Storage may be unavailable; the regular page loader remains available.
+        }
         let savedTheme = null;
         try {
           savedTheme = window.localStorage.getItem("iwashi-theme");
@@ -54,10 +65,24 @@ const canonical = `https://iwashi-pui.github.io${path}`;
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    {isHome && <div class="site-intro" id="site-intro" role="status" aria-label={isJa ? 'iwashi_puiのウェブサイトへようこそ' : 'Welcome to iwashi_pui'} aria-hidden="true">
+      <div class="intro-noise" aria-hidden="true"></div>
+      <div class="intro-orbit intro-orbit-a" aria-hidden="true"></div>
+      <div class="intro-orbit intro-orbit-b" aria-hidden="true"></div>
+      <div class="intro-content">
+        <div class="intro-overline">INDEPENDENT PERSONAL WEBSITE <span>•</span> EST. 2026</div>
+        <div class="intro-mascot"><div class="intro-aura"></div><img src="/images/Pui_cat.png" alt="" fetchpriority="high" /></div>
+        <div class="intro-wordmark">iwashi_pui<span>.</span></div>
+        <div class="intro-tagline">{isJa ? '流されず、鰯の群れの先頭で。' : 'Stay true. Lead the school of sardines.'}</div>
+        <div class="intro-progress"><span></span></div>
+        <div class="intro-caption">IDEAS IN MOTION <span>—</span> JP / EN</div>
+      </div>
+      <button class="intro-skip" type="button">{isJa ? 'スキップ' : 'SKIP INTRO'} <span aria-hidden="true">↗</span></button>
+    </div>}
     <div class="page-loader" role="status" aria-label={isJa ? 'ページを読み込んでいます' : 'Loading page'}>
       <div class="loader-brand">iwashi_pui<span>.</span></div>
       <div class="loader-spinner" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="loader-caption">{isJa ? 'IDEAS IN MOTION' : 'IDEAS IN MOTION'}</div>
+      <div class="loader-caption">IDEAS IN MOTION</div>
       <div class="loader-track" aria-hidden="true"><span></span></div>
     </div>
     <a class="skip-link" href="#main-content">{isJa ? '本文へスキップ' : 'Skip to content'}</a>
@@ -222,6 +247,21 @@ const canonical = `https://iwashi-pui.github.io${path}`;
         }
 
         const loader = document.querySelector<HTMLElement>('.page-loader');
+        const intro = document.querySelector<HTMLElement>('#site-intro');
+        let introFinished = false;
+        const finishIntro = () => {
+          if (introFinished) return;
+          introFinished = true;
+          root.classList.remove('is-intro-active');
+          root.classList.add('is-intro-finished');
+          intro?.setAttribute('aria-hidden', 'true');
+        };
+        intro?.querySelector<HTMLButtonElement>('.intro-skip')?.addEventListener('click', finishIntro);
+        if (intro && root.classList.contains('is-intro-active')) {
+          window.setTimeout(finishIntro, 3900);
+        } else if (intro) {
+          intro.setAttribute('aria-hidden', 'true');
+        }
         const finishLoading = () => {
           root.classList.remove('is-loading');
           root.classList.add('is-ready');
@@ -234,6 +274,7 @@ const canonical = `https://iwashi-pui.github.io${path}`;
         } else {
           finishLoading();
         }
+        if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) finishIntro();
       })();
     </script>
   </body>
