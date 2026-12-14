@@ -165,6 +165,22 @@ const seoDescription = seoDescriptions[page];
         <a href={item.url} target="_blank" rel="noopener noreferrer">{item.label} ↗</a>
       </article>)}</div>}
     </div>
+    {page === 'gallery' && <div class="wrap gallery-archive" aria-labelledby="gallery-archive-title">
+      <div class="section-head reveal-on-scroll is-visible"><div><div class="eyebrow">PUI VISUAL ARCHIVE / 01</div><h2 id="gallery-archive-title">{ja ? 'プイ・ビジュアルアーカイブ' : 'Pui Visual Archive'}</h2></div><p class="section-intro">{ja ? 'イラストを選択すると、大きなサイズで表示できます。' : 'Select an illustration to view it in a larger, cinematic view.'}</p></div>
+      <div class="gallery-collection">
+        {[
+          { src: '/images/Pui_cat.png', ja: 'プイ', en: 'Pui' },
+          { src: '/images/pui_cat_apple.png', ja: 'リンゴとプイ', en: 'Pui with an apple' },
+          { src: '/images/pui_cat_hikouki.png', ja: '飛行機に乗るプイ', en: 'Pui on an airplane' },
+          { src: '/images/pui_cat_sleep.png', ja: '眠っているプイ', en: 'Sleeping Pui' },
+          { src: '/images/pui_cat_umi.png', ja: '海を楽しむプイ', en: 'Pui by the sea' },
+          { src: '/images/pui_cat_yoru.png', ja: '夜を過ごすプイ', en: 'Pui at night' }
+        ].map((art, index) => <button class="gallery-item reveal-on-scroll" type="button" aria-label={ja ? art.ja + 'を拡大表示' : 'View ' + art.en}>
+          <img src={art.src} alt={ja ? art.ja : art.en} loading="lazy" decoding="async" />
+          <span>0{index + 1} / {ja ? art.ja : art.en}</span>
+        </button>)}
+      </div>
+    </div>}
   </section>
 
   <script>
