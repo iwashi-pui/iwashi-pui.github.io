@@ -65,7 +65,7 @@ const isHome = pagePart === '' || pagePart === '/';
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
-    <div class="site-ambient-field" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="site-ambient-field" aria-hidden="true"><span></span><span></span><span></span><canvas class="star-tunnel" aria-hidden="true"></canvas></div>
     {isHome && <div class="site-intro" id="site-intro" role="status" aria-label={isJa ? 'iwashi_puiのウェブサイトへようこそ' : 'Welcome to iwashi_pui'} aria-hidden="true">
       <div class="intro-noise" aria-hidden="true"></div>
       <div class="intro-orbit intro-orbit-a" aria-hidden="true"></div>
@@ -329,6 +329,90 @@ const isHome = pagePart === '' || pagePart === '/';
           });
         } catch (error) {
           console.warn('Enhanced motion was partially disabled.', error);
+        }
+
+        // Perspective star tunnel: stars emerge from a distant vanishing point and pass the viewer.
+        const starCanvas = document.querySelector<HTMLCanvasElement>('.star-tunnel');
+        const starContext = starCanvas?.getContext('2d', { alpha: true });
+        const starMotion = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        if (starCanvas && starContext && starMotion) {
+          type TunnelStar = { x: number; y: number; z: number; px: number; py: number };
+          let tunnelWidth = 0;
+          let tunnelHeight = 0;
+          let tunnelStars: TunnelStar[] = [];
+          let tunnelFrame = 0;
+          let previousFrame = 0;
+          const randomStar = (z = 0.12 + Math.random() * 1.05): TunnelStar => ({
+            x: (Math.random() * 2 - 1) * 1.15,
+            y: (Math.random() * 2 - 1) * 1.05,
+            z, px: 0, py: 0
+          });
+          const resizeTunnel = () => {
+            const rect = starCanvas.getBoundingClientRect();
+            const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+            tunnelWidth = rect.width;
+            tunnelHeight = rect.height;
+            starCanvas.width = Math.round(tunnelWidth * ratio);
+            starCanvas.height = Math.round(tunnelHeight * ratio);
+            starContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+            const amount = window.innerWidth < 640 ? 95 : 185;
+            tunnelStars = Array.from({ length: amount }, () => randomStar());
+          };
+          const paintTunnel = (time: number) => {
+            if (document.hidden) { tunnelFrame = 0; previousFrame = 0; return; }
+            const dt = previousFrame ? Math.min((time - previousFrame) / 1000, .045) : .016;
+            previousFrame = time;
+            starContext.clearRect(0, 0, tunnelWidth, tunnelHeight);
+            const cx = tunnelWidth * .5;
+            const cy = tunnelHeight * .48;
+            const focal = Math.min(tunnelWidth, tunnelHeight) * .62;
+            for (const star of tunnelStars) {
+              const project = (depth: number) => ({
+                x: cx + star.x * focal / depth,
+                y: cy + star.y * focal / depth
+              });
+              const before = project(star.z);
+              star.z -= dt * .29;
+              if (star.z <= .045) {
+                Object.assign(star, randomStar(1.05 + Math.random() * .35));
+                const fresh = project(star.z);
+                star.px = fresh.x; star.py = fresh.y;
+                continue;
+              }
+              const after = project(star.z);
+              const depth = 1 - Math.min(star.z, 1);
+              const alpha = .2 + depth * .72;
+              const width = .45 + depth * 1.15;
+              starContext.beginPath();
+              starContext.moveTo(before.x, before.y);
+              starContext.lineTo(after.x, after.y);
+              starContext.strokeStyle = 'rgba(178, 225, 255, ' + alpha.toFixed(3) + ')';
+              starContext.lineWidth = width;
+              starContext.shadowBlur = depth * 7;
+              starContext.shadowColor = 'rgba(92, 195, 255, ' + (alpha * .65).toFixed(3) + ')';
+              starContext.stroke();
+              if (depth > .72) {
+                starContext.beginPath();
+                starContext.arc(after.x, after.y, .7 + depth * 1.1, 0, Math.PI * 2);
+                starContext.fillStyle = 'rgba(235, 249, 255, ' + alpha.toFixed(3) + ')';
+                starContext.fill();
+              }
+              star.px = after.x; star.py = after.y;
+            }
+            starContext.shadowBlur = 0;
+            tunnelFrame = window.requestAnimationFrame(paintTunnel);
+          };
+          resizeTunnel();
+          const startTunnel = () => {
+            if (!tunnelFrame && !document.hidden) tunnelFrame = window.requestAnimationFrame(paintTunnel);
+          };
+          const stopTunnel = () => {
+            if (tunnelFrame) window.cancelAnimationFrame(tunnelFrame);
+            tunnelFrame = 0; previousFrame = 0;
+          };
+          window.addEventListener('resize', resizeTunnel, { passive: true });
+          document.addEventListener('visibilitychange', () => document.hidden ? stopTunnel() : startTunnel());
+          startTunnel();
         }
 
         const loader = document.querySelector<HTMLElement>('.page-loader');
