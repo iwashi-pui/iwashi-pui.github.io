@@ -342,6 +342,7 @@ const isHome = pagePart === '' || pagePart === '/';
           let tunnelStars: TunnelStar[] = [];
           let tunnelFrame = 0;
           let previousFrame = 0;
+          let lastPaint = 0;
           const randomStar = (z = 0.12 + Math.random() * 1.05): TunnelStar => ({
             x: (Math.random() * 2 - 1) * 1.15,
             y: (Math.random() * 2 - 1) * 1.05,
@@ -349,18 +350,20 @@ const isHome = pagePart === '' || pagePart === '/';
           });
           const resizeTunnel = () => {
             const rect = starCanvas.getBoundingClientRect();
-            const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+            const ratio = 1;
             tunnelWidth = rect.width;
             tunnelHeight = rect.height;
             starCanvas.width = Math.round(tunnelWidth * ratio);
             starCanvas.height = Math.round(tunnelHeight * ratio);
             starContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-            const amount = window.innerWidth < 640 ? 95 : 185;
+            const amount = window.innerWidth < 640 ? 22 : 44;
             tunnelStars = Array.from({ length: amount }, () => randomStar());
           };
           const paintTunnel = (time: number) => {
             if (document.hidden) { tunnelFrame = 0; previousFrame = 0; return; }
-            const dt = previousFrame ? Math.min((time - previousFrame) / 1000, .045) : .016;
+            if (time - lastPaint < 41) { tunnelFrame = window.requestAnimationFrame(paintTunnel); return; }
+            lastPaint = time;
+            const dt = previousFrame ? Math.min((time - previousFrame) / 1000, .06) : .041;
             previousFrame = time;
             starContext.clearRect(0, 0, tunnelWidth, tunnelHeight);
             const cx = tunnelWidth * .5;
@@ -388,8 +391,6 @@ const isHome = pagePart === '' || pagePart === '/';
               starContext.lineTo(after.x, after.y);
               starContext.strokeStyle = 'rgba(178, 225, 255, ' + alpha.toFixed(3) + ')';
               starContext.lineWidth = width;
-              starContext.shadowBlur = depth * 7;
-              starContext.shadowColor = 'rgba(92, 195, 255, ' + (alpha * .65).toFixed(3) + ')';
               starContext.stroke();
               if (depth > .72) {
                 starContext.beginPath();
@@ -399,7 +400,6 @@ const isHome = pagePart === '' || pagePart === '/';
               }
               star.px = after.x; star.py = after.y;
             }
-            starContext.shadowBlur = 0;
             tunnelFrame = window.requestAnimationFrame(paintTunnel);
           };
           resizeTunnel();
@@ -408,7 +408,7 @@ const isHome = pagePart === '' || pagePart === '/';
           };
           const stopTunnel = () => {
             if (tunnelFrame) window.cancelAnimationFrame(tunnelFrame);
-            tunnelFrame = 0; previousFrame = 0;
+            tunnelFrame = 0; previousFrame = 0; lastPaint = 0;
           };
           window.addEventListener('resize', resizeTunnel, { passive: true });
           document.addEventListener('visibilitychange', () => document.hidden ? stopTunnel() : startTunnel());
