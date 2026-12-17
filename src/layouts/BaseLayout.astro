@@ -72,19 +72,16 @@ const isHome = pagePart === '' || pagePart === '/';
       <div class="intro-orbit intro-orbit-a" aria-hidden="true"></div>
       <div class="intro-orbit intro-orbit-b" aria-hidden="true"></div>
       <div class="intro-content">
-        {!isJa && <div class="intro-overline">INDEPENDENT PERSONAL WEBSITE <span>•</span> EST. 2026</div>}
         <div class="intro-mascot"><div class="intro-aura"></div><img src="/images/Pui_cat.png" alt="" fetchpriority="high" /></div>
         <div class="intro-wordmark">iwashi_pui<span>.</span></div>
         <div class="intro-tagline">{isJa ? '流されず、鰯の群れの先頭で。' : 'Stay true. Lead the school of sardines.'}</div>
         <div class="intro-progress"><span></span></div>
-        {!isJa && <div class="intro-caption">IDEAS IN MOTION <span>—</span> JP / EN</div>}
       </div>
       <button class="intro-skip" type="button">{isJa ? 'スキップ' : 'SKIP INTRO'} <span aria-hidden="true">↗</span></button>
     </div>}
     <div class="page-loader" role="status" aria-label={isJa ? 'ページを読み込んでいます' : 'Loading page'}>
       <div class="loader-brand">iwashi_pui<span>.</span></div>
       <div class="loader-spinner" aria-hidden="true"><i></i><i></i><i></i></div>
-      {!isJa && <div class="loader-caption">IDEAS IN MOTION</div>}
       <div class="loader-track" aria-hidden="true"><span></span></div>
     </div>
     <a class="skip-link" href="#main-content">{isJa ? '本文へスキップ' : 'Skip to content'}</a>
@@ -93,11 +90,11 @@ const isHome = pagePart === '' || pagePart === '/';
       <nav class="nav-links" aria-label={isJa ? 'メインナビゲーション' : 'Main navigation'}>
         {nav.map(item => <a href={'/' + lang + item.href + (item.href === '' ? '/' : '/')} aria-current={path === '/' + lang + item.href + '/' ? 'page' : undefined}>{item.label}</a>)}
         <a class="lang" href={switchPath} lang={otherLang}>{isJa ? 'EN ↗' : '日本語 ↗'}</a>
-        <button class="theme-toggle" type="button" aria-label={isJa ? 'ライトモードに切り替え' : 'Switch to light mode'} aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">{isJa ? 'ライト' : 'LIGHT'}</span></button>
+        <button class="theme-toggle" type="button" aria-label={isJa ? 'ライトモードに切り替え' : 'Switch to light mode'} aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span></button>
       </nav>
     </div></header>
     <main id="main-content"><slot /></main>
-    <footer class="site-footer"><div class="wrap footer-row"><div><a class="footer-brand" href={'/' + lang + '/'}>◈ iwashi_pui</a><p>{isJa ? 'アイデアをつなぎ、未来をつくる。' : 'Connecting Ideas. Creating the Future.'}</p></div><div class="footer-meta"><span>© {new Date().getFullYear()} iwashi_pui</span><span>{isJa ? '個人公式ウェブサイト' : 'Independent personal website'}</span></div><p class="ai-disclosure">{isJa ? 'このホームページの制作に、一部AIを使用しています。' : 'AI was used in part to create this website.'}</p></div></footer>
+    <footer class="site-footer"><div class="wrap footer-row"><div><a class="footer-brand" href={'/' + lang + '/'}>iwashi_pui</a></div><div class="footer-meta"><span>© {new Date().getFullYear()} iwashi_pui</span></div><p class="ai-disclosure">{isJa ? 'このホームページの制作に、一部AIを使用しています。' : 'AI was used in part to create this website.'}</p></div></footer>
     <script>
       (() => {
         // Protect every Pui illustration consistently, including images added later.
@@ -204,7 +201,7 @@ const isHome = pagePart === '' || pagePart === '/';
             const icon = themeButton.querySelector<HTMLElement>('.theme-icon');
             const label = themeButton.querySelector<HTMLElement>('.theme-label');
             if (icon) icon.textContent = light ? '☾' : '☼';
-            if (label) label.textContent = light ? 'DARK' : 'LIGHT';
+            if (label) label.textContent = light ? (root.lang === 'ja' ? 'ダーク' : 'DARK') : (root.lang === 'ja' ? 'ライト' : 'LIGHT');
           }
         };
 
