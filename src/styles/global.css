@@ -1267,3 +1267,13 @@ html.js-enabled .reveal-on-scroll.is-visible {
 @media (prefers-reduced-motion: reduce) {
   .site-intro .star-tunnel { display: none; }
 }
+
+
+/* Minimal geometric accents replace decorative micro-copy. */
+.hero-mark, .feature-mark, .section-mark { display:flex; align-items:center; gap:7px; width:max-content; height:14px; margin-bottom:22px; }
+.hero-mark span, .feature-mark span, .section-mark span { display:block; width:5px; height:5px; border-radius:50%; background:var(--accent, #36b9f6); box-shadow:0 0 12px #36b9f688; }
+.hero-mark span:nth-child(2), .feature-mark span:nth-child(2), .section-mark span:nth-child(2) { width:22px; height:2px; border-radius:2px; }
+.hero-mark span:nth-child(3), .feature-mark span:nth-child(3), .section-mark span:nth-child(3) { width:5px; height:5px; transform:rotate(45deg); border-radius:1px; background:#a9a0ff; }
+.intro-symbols { display:flex; align-items:center; gap:7px; }
+.intro-symbols i { display:block; width:5px; height:5px; border:1px solid var(--accent, #36b9f6); transform:rotate(45deg); opacity:.75; }
+.intro-symbols i:nth-child(2) { width:8px; height:8px; background:color-mix(in srgb, var(--accent, #36b9f6) 25%, transparent); }
