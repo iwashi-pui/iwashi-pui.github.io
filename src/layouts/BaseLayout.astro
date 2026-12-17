@@ -65,8 +65,9 @@ const isHome = pagePart === '' || pagePart === '/';
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
-    <div class="site-ambient-field" aria-hidden="true"><span></span><span></span><span></span><canvas class="star-tunnel" aria-hidden="true"></canvas></div>
+    <div class="site-ambient-field" aria-hidden="true"><span></span><span></span><span></span></div>
     {isHome && <div class="site-intro" id="site-intro" role="status" aria-label={isJa ? 'iwashi_puiのウェブサイトへようこそ' : 'Welcome to iwashi_pui'} aria-hidden="true">
+      <canvas class="star-tunnel" aria-hidden="true"></canvas>
       <div class="intro-noise" aria-hidden="true"></div>
       <div class="intro-orbit intro-orbit-a" aria-hidden="true"></div>
       <div class="intro-orbit intro-orbit-b" aria-hidden="true"></div>
@@ -331,8 +332,9 @@ const isHome = pagePart === '' || pagePart === '/';
           console.warn('Enhanced motion was partially disabled.', error);
         }
 
-        // Perspective star tunnel: stars emerge from a distant vanishing point and pass the viewer.
-        const starCanvas = document.querySelector<HTMLCanvasElement>('.star-tunnel');
+        // The hyperspace tunnel runs only during the opening sequence, never during normal browsing.
+        let stopStarTunnel = () => {};
+        const starCanvas = document.querySelector<HTMLCanvasElement>('.site-intro .star-tunnel');
         const starContext = starCanvas?.getContext('2d', { alpha: true });
         const starMotion = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
         if (starCanvas && starContext && starMotion) {
@@ -410,9 +412,10 @@ const isHome = pagePart === '' || pagePart === '/';
             if (tunnelFrame) window.cancelAnimationFrame(tunnelFrame);
             tunnelFrame = 0; previousFrame = 0; lastPaint = 0;
           };
+          stopStarTunnel = stopTunnel;
           window.addEventListener('resize', resizeTunnel, { passive: true });
           document.addEventListener('visibilitychange', () => document.hidden ? stopTunnel() : startTunnel());
-          startTunnel();
+          if (root.classList.contains('is-intro-active')) startTunnel();
         }
 
         const loader = document.querySelector<HTMLElement>('.page-loader');
@@ -421,6 +424,7 @@ const isHome = pagePart === '' || pagePart === '/';
         const finishIntro = () => {
           if (introFinished) return;
           introFinished = true;
+          stopStarTunnel();
           root.classList.remove('is-intro-active');
           root.classList.add('is-intro-finished');
           intro?.setAttribute('aria-hidden', 'true');
