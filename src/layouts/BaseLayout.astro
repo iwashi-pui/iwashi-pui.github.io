@@ -72,19 +72,19 @@ const isHome = pagePart === '' || pagePart === '/';
       <div class="intro-orbit intro-orbit-a" aria-hidden="true"></div>
       <div class="intro-orbit intro-orbit-b" aria-hidden="true"></div>
       <div class="intro-content">
-        <div class="intro-overline">INDEPENDENT PERSONAL WEBSITE <span>•</span> EST. 2026</div>
+        {!isJa && <div class="intro-overline">INDEPENDENT PERSONAL WEBSITE <span>•</span> EST. 2026</div>}
         <div class="intro-mascot"><div class="intro-aura"></div><img src="/images/Pui_cat.png" alt="" fetchpriority="high" /></div>
         <div class="intro-wordmark">iwashi_pui<span>.</span></div>
         <div class="intro-tagline">{isJa ? '流されず、鰯の群れの先頭で。' : 'Stay true. Lead the school of sardines.'}</div>
         <div class="intro-progress"><span></span></div>
-        <div class="intro-caption">IDEAS IN MOTION <span>—</span> JP / EN</div>
+        {!isJa && <div class="intro-caption">IDEAS IN MOTION <span>—</span> JP / EN</div>}
       </div>
       <button class="intro-skip" type="button">{isJa ? 'スキップ' : 'SKIP INTRO'} <span aria-hidden="true">↗</span></button>
     </div>}
     <div class="page-loader" role="status" aria-label={isJa ? 'ページを読み込んでいます' : 'Loading page'}>
       <div class="loader-brand">iwashi_pui<span>.</span></div>
       <div class="loader-spinner" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="loader-caption">IDEAS IN MOTION</div>
+      {!isJa && <div class="loader-caption">IDEAS IN MOTION</div>}
       <div class="loader-track" aria-hidden="true"><span></span></div>
     </div>
     <a class="skip-link" href="#main-content">{isJa ? '本文へスキップ' : 'Skip to content'}</a>
