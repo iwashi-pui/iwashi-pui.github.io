@@ -150,7 +150,6 @@ const pcSpecs = [
 
 <BaseLayout lang={lang} title={`${title} | iwashi_pui`} description={description}>
   <section class="page-hero wrap history-hero">
-    <div class="eyebrow">{ja ? 'THE JOURNEY SO FAR' : 'THE JOURNEY SO FAR'} <span class="page-number">/ 05</span></div>
     <h1 class="gradient">{title}</h1>
     <p class="lead">{ja ? '歩んできた道、築いてきたもの。' : 'The road I have travelled, and what I have built.'}</p>
     <div class="page-cat-wrap" aria-hidden="true"><img class="page-cat" src="/images/pui_cat_umi.png" alt="" /></div>
@@ -166,7 +165,7 @@ const pcSpecs = [
 
   {groups.map((group) => <section class="section wrap history-section" id={group.id}>
     <div class="history-section-head">
-      <div class="eyebrow">{group.eyebrow} <span class="page-number">/ {group.number}</span></div>
+      {!ja && <div class="eyebrow">{group.eyebrow} <span class="page-number">/ {group.number}</span></div>}
       <h2>{group.title}</h2>
       <p>{group.intro}</p>
     </div>
@@ -185,13 +184,13 @@ const pcSpecs = [
 
   <section class="section wrap history-section" id="pc-specs">
     <div class="history-section-head">
-      <div class="eyebrow">THE MACHINE THAT MADE IT POSSIBLE</div>
+      {!ja && <div class="eyebrow">THE MACHINE THAT MADE IT POSSIBLE</div>}
       <h2>{ja ? '自作メインPC' : 'My custom-built PC'}</h2>
       <p>{ja ? '2025年に自作した、念願のメインPC。MTRへの参加を可能にした一台であり、現在もさまざまな制作・開発を支えています。もちろん、自慢の構成です。' : 'The high-performance PC I had long wanted, built in 2025. It made participating in MTR possible and continues to support my creative and technical work.'}</p>
     </div>
     <div class="pc-specs-card">
       <div class="pc-specs-top">
-        <span class="eyebrow">{ja ? 'CUSTOM BUILD' : 'CUSTOM BUILD'}</span>
+        {!ja && <span class="eyebrow">CUSTOM BUILD</span>}
         <strong>9800X3D <i>×</i> RX 7900 XTX</strong>
         <span class="pc-specs-sub">64GB DDR5 · 2TB NVMe + 8TB HDD · 1000W</span>
       </div>
@@ -203,7 +202,7 @@ const pcSpecs = [
 
   <section class="section wrap history-closing">
     <div class="history-closing-inner">
-      <span class="eyebrow">{ja ? 'TO BE CONTINUED' : 'TO BE CONTINUED'}</span>
+      {!ja && <span class="eyebrow">TO BE CONTINUED</span>}
       <h2>{ja ? 'これまでの経験を、次の挑戦へ。' : 'Every experience leads to the next challenge.'}</h2>
       <p>{ja ? 'うまくいったことも、思いどおりにならなかったことも、今の自分を形づくる大切な経験です。これからも興味と可能性を追求し、新しいことに挑戦していきます。' : 'Successes and setbacks alike have shaped who I am today. I will keep following my curiosity, exploring new possibilities, and taking on new challenges.'}</p>
     </div>
