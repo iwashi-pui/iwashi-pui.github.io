@@ -135,7 +135,6 @@ const seoDescription = seoDescriptions[page];
 ---
 <BaseLayout lang={lang} title={`${content.title} | iwashi_pui`} description={seoDescription}>
   <section class="page-hero wrap">
-    <div class="eyebrow">{content.eyebrow} <span class="page-number">/ 0{pages.indexOf(page)+1}</span></div>
     <h1 class="gradient">{content.title}</h1>
     <p class="lead">{content.lead}</p>
     <div class="page-cat-wrap" aria-hidden="true"><img class={'page-cat page-cat-' + page} src={catArtwork[page].src} alt="" loading="lazy" decoding="async" /></div>
@@ -166,7 +165,7 @@ const seoDescription = seoDescriptions[page];
       </article>)}</div>}
     </div>
     {page === 'gallery' && <div class="wrap gallery-archive" aria-labelledby="gallery-archive-title">
-      <div class="section-head reveal-on-scroll is-visible"><div><div class="eyebrow">PUI VISUAL ARCHIVE / 01</div><h2 id="gallery-archive-title">{ja ? 'プイ・ビジュアルアーカイブ' : 'Pui Visual Archive'}</h2></div><p class="section-intro">{ja ? 'イラストを選択すると、大きなサイズで表示できます。' : 'Select an illustration to view it in a larger, cinematic view.'}</p></div>
+      <div class="section-head reveal-on-scroll is-visible"><div><div class="section-mark" aria-hidden="true"><span></span><span></span><span></span></div><h2 id="gallery-archive-title">{ja ? 'プイ・ビジュアルアーカイブ' : 'Pui Visual Archive'}</h2></div><p class="section-intro">{ja ? 'イラストを選択すると、大きなサイズで表示できます。' : 'Select an illustration to view it in a larger, cinematic view.'}</p></div>
       <div class="gallery-collection">
         {[
           { src: '/images/Pui_cat.png', ja: 'プイ', en: 'Pui' },
