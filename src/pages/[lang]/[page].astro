@@ -91,7 +91,25 @@ const data = {
       { title: 'Blog', paragraphs: ['I started writing a blog as a place to record thoughts and feelings when something makes a significant impact on me.', 'Posts are irregular, but I hope you will take a look whenever you have time.'], linkLabel: 'iwashi_pui’s blog', url: 'https://iwashi-pui.hatenablog.jp/' }
     ]
   },
-  projects: ja ? { eyebrow:'SELECTED WORKS', title:'プロジェクト', lead:'企画・開発・制作しているプロジェクトを紹介します。', heading:'随時更新します。', body:'公開できるプロジェクト情報を整理し、準備ができたものから順次掲載していきます。' } : { eyebrow:'SELECTED WORKS', title:'Projects', lead:'A look at projects I plan, build and create.', heading:'Coming soon.', body:'Project information will be added as it is ready for publication.' },
+  projects: ja ? {
+    eyebrow:'SELECTED WORKS', title:'プロジェクト', lead:'企画・開発・制作しているプロジェクトを紹介します。',
+    heading:'ホームページの制作',
+    body:[
+      'このホームページは、私自身が設計を行い、AIの力を借りてコーディングすることで誕生しました。積極的にAIを活用し、今の自分の技術だけでは実現が難しい機能や表現にも挑戦したことで、満足のいくホームページに仕上げることができたと感じています。',
+      'また、GitHub Pagesを利用したホームページ公開も今回が初めての試みです。これまではWix.comやGoogle Sitesを使って制作してきましたが、今回はより細部までこだわり、自分の思い描くものを形にするため、実際のコードを自由に扱えるGitHub Pagesを採用しました。',
+      '今後は、さらに高い完成度を目指し、独自サーバーの利用や独自ドメインの取得にも挑戦しながら、iwashi_puiブランドを発展させていくことを目標にしています。',
+      'このホームページでは、私の活動やこれまでの歩みなどをご覧いただけます。このサイトを通じて、「私」という人間をもっと知っていただけたら嬉しいです。'
+    ]
+  } : {
+    eyebrow:'SELECTED WORKS', title:'Projects', lead:'Projects I plan, develop, and create.',
+    heading:'Website Development',
+    body:[
+      'This website was created through my own planning and design, with AI assisting in the coding. By making active use of AI, I was able to take on features and visual ideas that would have been difficult to achieve with my current technical skills alone. I am very pleased with the result.',
+      'This is also my first attempt at publishing a website with GitHub Pages. Until now, I had used Wix.com and Google Sites. This time, I chose GitHub Pages because its flexibility and direct access to the code allow me to bring my ideas to life in much greater detail.',
+      'Looking ahead, I hope to take the site even further by exploring my own server and custom domain, while continuing to develop the iwashi_pui brand.',
+      'You can explore my activities and personal history throughout this website. I hope it helps you get to know me better!'
+    ]
+  },
   announcements: ja ? { eyebrow:'UPDATES', title:'お知らせ', lead:'ウェブサイトや活動に関する最新情報。', heading:'随時更新します。', body:'活動報告や重要なお知らせなどを、随時掲載していきます。' } : { eyebrow:'UPDATES', title:'Announcements', lead:'The latest news from this website and my activities.', heading:'Coming soon.', body:'Activity reports and important announcements will be published here.' },
   gallery: ja ? { eyebrow:'VISUAL ARCHIVE', title:'ギャラリー', lead:'制作物、作品、活動の記録を集める場所です。', heading:'随時更新します。', body:'公開できる画像や作品を整理し、順次追加していきます。' } : { eyebrow:'VISUAL ARCHIVE', title:'Gallery', lead:'A visual archive of selected works and activities.', heading:'Coming soon.', body:'Images and selected works will be added here.' },
   links: ja ? {
@@ -119,14 +137,14 @@ const content = data[page];
 const seoDescriptions = ja ? {
   about: 'iwashi_puiのプロフィール。Minecraft・Discordコミュニティ運営、プロジェクト企画、PC・IT・プログラミング・AI・映像制作などの関心分野を紹介します。',
   activities: 'MGSA、MJX、MTTS、MTR Japan Usersなど、iwashi_puiが携わるMinecraft・MTRコミュニティの運営活動を紹介します。',
-  projects: 'iwashi_puiが企画・開発・制作するプロジェクトの紹介ページです。公開準備が整った内容から掲載します。',
+  projects: 'iwashi_puiがAIとともに設計・制作した個人ホームページの制作背景や、GitHub Pagesを採用した理由、今後の展望を紹介します。',
   announcements: 'iwashi_puiの活動や個人公式ウェブサイトに関するお知らせ・更新情報を掲載します。',
   gallery: 'iwashi_puiの制作物、作品、活動の記録を掲載するビジュアルギャラリーです。',
   links: 'MGSA、MTR Japan Nexus、MTTS、MTR Japan Users、iwashi_puiのブログなど、関連する公式サイトへのリンク集です。'
 } : {
   about: 'Learn about iwashi_pui, including community management, project coordination, PC and IT, programming, AI, and creative interests.',
   activities: 'Explore iwashi_pui’s activities in Minecraft and MTR communities, including MGSA, MTR Japan Nexus, MTTS, and MTR Japan Users.',
-  projects: 'Projects planned, developed, and created by iwashi_pui. New public project information will be added as it becomes available.',
+  projects: 'Learn about the creation of iwashi_pui’s personal website, including its AI-assisted development, use of GitHub Pages, and future plans.',
   announcements: 'News and updates about iwashi_pui’s activities and this personal website.',
   gallery: 'A visual gallery of selected works, creations, and activity highlights by iwashi_pui.',
   links: 'Useful links to MGSA, MTR Japan Nexus, MTTS, MTR Japan Users, and iwashi_pui’s blog.'
