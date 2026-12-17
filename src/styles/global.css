@@ -1249,10 +1249,10 @@ html.js-enabled .reveal-on-scroll.is-visible {
 }
 
 
-/* Hyperspace star tunnel: perspective streaks travel from the vanishing point toward the viewer. */
-.site-ambient-field .star-tunnel {
+/* Hyperspace star tunnel is reserved for the opening sequence only. */
+.site-intro .star-tunnel {
   position: absolute;
-  z-index: 2;
+  z-index: 1;
   inset: 0;
   display: block;
   width: 100%;
@@ -1260,12 +1260,10 @@ html.js-enabled .reveal-on-scroll.is-visible {
   opacity: .72;
   pointer-events: none;
 }
-.site-ambient-field::before,
-.site-ambient-field::after { z-index: 1; }
-.site-ambient-field span { z-index: 1; }
+.site-intro .intro-noise { z-index: 1; }
 @media (max-width: 640px) {
-  .site-ambient-field .star-tunnel { opacity: .68; }
+  .site-intro .star-tunnel { opacity: .62; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-ambient-field .star-tunnel { display: none; }
+  .site-intro .star-tunnel { display: none; }
 }
