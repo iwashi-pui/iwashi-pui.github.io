@@ -141,7 +141,6 @@ const seoDescription = seoDescriptions[page];
   </section>
   <section class="section wrap page-content">
     <div class="content-panel reveal-on-scroll is-visible">
-      <div class="panel-marker">◈ &nbsp; IWASHI_PUI</div>
       {page !== 'announcements' && <h2>{content.heading}</h2>}
       {page === 'about' && <img class="profile-cat" src="/images/Pui_cat.png" alt={ja ? 'プイのイラスト' : 'Illustration of Pui'} />}
       {page !== 'announcements' && 'body' in content && Array.isArray(content.body) && content.body.map(paragraph => <p>{paragraph}</p>)}
@@ -165,7 +164,7 @@ const seoDescription = seoDescriptions[page];
       </article>)}</div>}
     </div>
     {page === 'gallery' && <div class="wrap gallery-archive" aria-labelledby="gallery-archive-title">
-      <div class="section-head reveal-on-scroll is-visible"><div><div class="section-mark" aria-hidden="true"><span></span><span></span><span></span></div><h2 id="gallery-archive-title">{ja ? 'プイ・ビジュアルアーカイブ' : 'Pui Visual Archive'}</h2></div><p class="section-intro">{ja ? 'イラストを選択すると、大きなサイズで表示できます。' : 'Select an illustration to view it in a larger, cinematic view.'}</p></div>
+      <div class="section-head reveal-on-scroll is-visible"><div><h2 id="gallery-archive-title">{ja ? 'プイ・ビジュアルアーカイブ' : 'Pui Visual Archive'}</h2></div><p class="section-intro">{ja ? 'イラストを選択すると、大きなサイズで表示できます。' : 'Select an illustration to view it in a larger, cinematic view.'}</p></div>
       <div class="gallery-collection">
         {[
           { src: '/images/Pui_cat.png', ja: 'プイ', en: 'Pui' },
@@ -176,7 +175,7 @@ const seoDescription = seoDescriptions[page];
           { src: '/images/pui_cat_yoru.png', ja: '夜を過ごすプイ', en: 'Pui at night' }
         ].map((art, index) => <button class="gallery-item reveal-on-scroll" type="button" aria-label={ja ? art.ja + 'を拡大表示' : 'View ' + art.en}>
           <img src={art.src} alt={ja ? art.ja : art.en} loading="lazy" decoding="async" />
-          <span>0{index + 1} / {ja ? art.ja : art.en}</span>
+          <span>{ja ? art.ja : art.en}</span>
         </button>)}
       </div>
     </div>}
